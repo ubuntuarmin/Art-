@@ -117,7 +117,7 @@ export default function AboutPage() {
             <div className="frame-mat rotate-1 max-w-md mx-auto lg:ml-auto">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
                 <Image
-                  src="/art/bio/main_farnaz.webp"
+                  src="/images/Bio/main_farnaz.webp"
                   alt="Farnaz Amin, founder of Beyond the Canvas Art Studio"
                   fill
                   priority
@@ -137,7 +137,7 @@ export default function AboutPage() {
             <div className="frame-mat -rotate-1">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
                 <Image
-                  src="/art/bio/2_farnaz.webp"
+                  src="/images/Bio/2_farnaz.webp"
                   alt="Inside Beyond the Canvas studio in Katy, TX"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

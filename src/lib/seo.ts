@@ -3,7 +3,7 @@ export const SITE_URL = "https://farnazartstudio.com";
 export const DEFAULT_DESCRIPTION =
   "Beyond the Canvas by Farnaz Amin offers affordable oil painting, sketching, acrylic, watercolor, resin art, camps, and self paced lessons in Katy, TX.";
 
-export const SOCIAL_IMAGE_PATH = "/art/slideshow/1.1.webp";
+export const SOCIAL_IMAGE_PATH = "/images/Slideshow/1.1.webp";
 
 export function absoluteUrl(path = "/") {
   const normalized = path.startsWith("/") ? path : `/${path}`;

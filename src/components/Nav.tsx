@@ -64,7 +64,7 @@ export default function Nav() {
           >
             <span className="flex items-center rounded-full bg-white py-1 pl-2 pr-2.5">
               <Image
-                src="/art/brand/byond--140x89.webp"
+                src="/images/byond--140x89.webp"
                 alt="Beyond the Canvas — Art Studio & Gallery"
                 width={140}
                 height={89}

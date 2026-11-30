@@ -26,10 +26,10 @@ export const metadata: Metadata = {
 }
 
 const GALLERY_PREVIEW = [
-  { src: '/art/gallery/g8-768x956.jpg.webp', alt: 'Oil painting from the Beyond the Canvas gallery' },
-  { src: '/art/gallery/5.2.webp', alt: 'Student artwork at Beyond the Canvas Art Studio' },
-  { src: '/art/gallery/new1.webp', alt: 'Painting by a Beyond the Canvas student' },
-  { src: '/art/gallery/g4.jpg.webp', alt: 'Artwork created at the Katy art studio' },
+  { src: '/images/gallery/g8-768x956.jpg.webp', alt: 'Oil painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.2.webp', alt: 'Student artwork at Beyond the Canvas Art Studio' },
+  { src: '/images/gallery/new1.webp', alt: 'Painting by a Beyond the Canvas student' },
+  { src: '/images/gallery/g4.jpg.webp', alt: 'Artwork created at the Katy art studio' },
 ]
 
 const faqSchema = {
@@ -99,7 +99,7 @@ export default function HomePage() {
             <div className="frame-mat rotate-2 hover:rotate-0 transition-transform duration-700">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
                 <Image
-                  src="/art/slideshow/1.1.webp"
+                  src="/images/Slideshow/1.1.webp"
                   alt="Students painting at Beyond the Canvas Art Studio in Katy, TX"
                   fill
                   priority
@@ -146,7 +146,7 @@ export default function HomePage() {
             <div className="frame-mat -rotate-1 max-w-md mx-auto lg:mx-0">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
                 <Image
-                  src="/art/index/4.1.2.webp"
+                  src="/images/index/4.1.2.webp"
                   alt="A student painting a detailed interior scene at Beyond the Canvas Art Studio"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -326,7 +326,7 @@ export default function HomePage() {
             <div className="frame-mat rotate-1 max-w-md mx-auto lg:ml-auto">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
                 <Image
-                  src="/art/bio/main_farnaz.webp"
+                  src="/images/Bio/main_farnaz.webp"
                   alt="Farnaz Amin, artist and head instructor at Beyond the Canvas"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"

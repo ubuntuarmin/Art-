@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+:root {
+  --font-inter: "Inter";
+  --font-playfair: "Playfair Display";
+}
+
 @theme inline {
   --color-terra: #c4622d;
   --color-terra-dark: #a04e22;

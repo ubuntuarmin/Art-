@@ -39,7 +39,7 @@ const GALLERY_IMAGES = [
   'new2.webp',
   'new3.webp',
 ].map((file) => ({
-  src: `/art/gallery/${file}`,
+  src: `/images/gallery/${file}`,
   alt: 'Oil painting by Farnaz Amin at Beyond the Canvas Art Studio, Katy TX',
 }))
 

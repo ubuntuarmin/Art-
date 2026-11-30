@@ -21,7 +21,7 @@ export default function Footer() {
           <Link href="/" aria-label="Beyond the Canvas Art Studio — home" className="inline-flex">
             <span className="flex items-center rounded-2xl bg-white px-3 py-2">
               <Image
-                src="/art/brand/byond--140x89.webp"
+                src="/images/byond--140x89.webp"
                 alt="Beyond the Canvas — Art Studio & Gallery"
                 width={140}
                 height={89}
