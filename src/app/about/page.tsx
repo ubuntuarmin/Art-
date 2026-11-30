@@ -81,14 +81,11 @@ export default function AboutPage() {
       <section className="relative bg-charcoal text-cream overflow-hidden">
         <div className="wrap px-6 pt-36 pb-16 sm:pt-44 lg:pt-48 lg:pb-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div>
-            <ScrollReveal direction="none">
-              <p className="eyebrow text-gold">Biography</p>
-            </ScrollReveal>
             <SplitTextReveal
               as="h1"
               onMount
               delay={0.1}
-              className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-6"
+              className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05]"
             >
               Farnaz Amin
             </SplitTextReveal>
@@ -105,7 +102,7 @@ export default function AboutPage() {
             </ScrollReveal>
           </div>
           <ScrollReveal direction="right" delay={0.2}>
-            <div className="frame-mat rotate-1 max-w-md mx-auto lg:ml-auto">
+            <div className="frame-mat max-w-md mx-auto lg:ml-auto">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
                 <Image
                   src="/images/Bio/main_farnaz.webp"
@@ -125,7 +122,7 @@ export default function AboutPage() {
       <section className="section-pad bg-cream">
         <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <ScrollReveal direction="left">
-            <div className="frame-mat -rotate-1">
+            <div className="frame-mat">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
                 <Image
                   src="/images/Bio/2_farnaz.webp"
@@ -139,8 +136,7 @@ export default function AboutPage() {
           </ScrollReveal>
           <div>
             <ScrollReveal>
-              <p className="eyebrow text-terra-dark">Her Story</p>
-              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
                 From Los Angeles to the World
               </h2>
             </ScrollReveal>
@@ -204,12 +200,11 @@ export default function AboutPage() {
         <div className="wrap mt-20">
           <ScrollReveal>
             <Stats
-              dark={false}
               items={[
-                { value: 25, suffix: '+', label: 'Years of teaching' },
-                { value: 10, suffix: '', label: 'Classes, camps & events' },
-                { value: 6, suffix: '', label: 'Mediums to learn' },
-                { value: 25, suffix: '', label: 'Guests at private events' },
+                { value: '25', accent: '+', label: 'Years of teaching' },
+                { value: '100', accent: 's', label: 'Student projects created' },
+                { value: '6', label: 'Mediums to learn' },
+                { value: 'All ages', label: 'Kids, teens and adults welcome' },
               ]}
             />
           </ScrollReveal>
@@ -220,8 +215,7 @@ export default function AboutPage() {
       <section className="section-pad bg-charcoal text-cream">
         <div className="wrap">
           <ScrollReveal className="text-center max-w-2xl mx-auto">
-            <p className="eyebrow text-gold justify-center">What We Stand For</p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               Our Values
             </h2>
           </ScrollReveal>
@@ -246,8 +240,7 @@ export default function AboutPage() {
         <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div>
             <ScrollReveal>
-              <p className="eyebrow text-terra-dark">The Studio</p>
-              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
                 Designed to Inspire
               </h2>
             </ScrollReveal>

@@ -75,14 +75,11 @@ export default function GalleryPage() {
       {/* ================= HERO ================= */}
       <section className="relative bg-charcoal text-cream overflow-hidden">
         <div className="wrap px-6 pt-36 pb-16 sm:pt-44 lg:pt-48 text-center">
-          <ScrollReveal direction="none">
-            <p className="eyebrow text-gold justify-center">Portfolio &amp; Gallery</p>
-          </ScrollReveal>
           <SplitTextReveal
             as="h1"
             onMount
             delay={0.1}
-            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-6"
+            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05]"
           >
             Oil Paintings
           </SplitTextReveal>
@@ -95,14 +92,11 @@ export default function GalleryPage() {
           <ScrollReveal delay={0.45}>
             <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mt-12">
               {[
-                { src: '/images/gallery/g9.webp', alt: 'Original oil painting by Farnaz Amin', tilt: '-rotate-2' },
-                { src: '/images/gallery/IMG_8147.webp', alt: 'Oil painting from the Beyond the Canvas gallery', tilt: 'rotate-1' },
-                { src: '/images/gallery/5.5.webp', alt: 'Student artwork at Beyond the Canvas Art Studio', tilt: 'rotate-2' },
+                { src: '/images/gallery/g9.webp', alt: 'Original oil painting by Farnaz Amin' },
+                { src: '/images/gallery/IMG_8147.webp', alt: 'Oil painting from the Beyond the Canvas gallery' },
+                { src: '/images/gallery/5.5.webp', alt: 'Original oil painting by Farnaz Amin' },
               ].map((photo) => (
-                <div
-                  key={photo.src}
-                  className={`frame-mat ${photo.tilt} hover:rotate-0 transition-transform duration-500`}
-                >
+                <div key={photo.src} className="frame-mat">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
                     <Image
                       src={photo.src}

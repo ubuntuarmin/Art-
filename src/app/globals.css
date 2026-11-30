@@ -57,23 +57,6 @@ body {
   max-width: 76rem;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 2rem;
-  height: 2px;
-  background: currentColor;
-  opacity: 0.7;
-}
-
 /* ---------- buttons (used inside <Link>) ---------- */
 
 .btn-terra,

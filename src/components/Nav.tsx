@@ -51,10 +51,8 @@ export default function Nav() {
           initial={{ y: -70, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className={`pointer-events-auto mx-auto max-w-5xl rounded-full pl-5 pr-2.5 sm:pl-7 sm:pr-3 py-2.5 flex items-center justify-between gap-3 transition-colors duration-500 ${
-            scrolled
-              ? 'bg-charcoal/90 shadow-lift backdrop-blur-xl'
-              : 'bg-charcoal/80 shadow-card backdrop-blur-md'
+          className={`pointer-events-auto mx-auto max-w-5xl rounded-full pl-5 pr-2.5 sm:pl-7 sm:pr-3 py-2.5 flex items-center justify-between gap-3 border border-charcoal/10 bg-cream/95 backdrop-blur-xl transition-shadow duration-500 ${
+            scrolled ? 'shadow-lift' : 'shadow-card'
           }`}
         >
           <Link
@@ -62,16 +60,14 @@ export default function Nav() {
             aria-label="Beyond the Canvas Art Studio — home"
             className="flex items-center shrink-0 select-none"
           >
-            <span className="flex items-center rounded-full bg-white py-1 pl-2 pr-2.5">
-              <Image
-                src="/images/byond--140x89.webp"
-                alt="Beyond the Canvas — Art Studio & Gallery"
-                width={140}
-                height={89}
-                priority
-                className="h-8 sm:h-9 w-auto"
-              />
-            </span>
+            <Image
+              src="/images/byond--140x89.webp"
+              alt="Beyond the Canvas — Art Studio & Gallery"
+              width={140}
+              height={89}
+              priority
+              className="h-8 sm:h-9 w-auto"
+            />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
@@ -82,14 +78,14 @@ export default function Nav() {
                 aria-current={isActive(pathname, href) ? 'page' : undefined}
                 className={`relative rounded-full px-4 py-2 text-base font-medium transition-colors duration-200 ${
                   isActive(pathname, href)
-                    ? 'text-charcoal'
-                    : 'text-cream/70 hover:text-cream'
+                    ? 'text-cream'
+                    : 'text-charcoal/60 hover:text-charcoal'
                 }`}
               >
                 {isActive(pathname, href) && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-gold"
+                    className="absolute inset-0 rounded-full bg-charcoal"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
@@ -105,7 +101,7 @@ export default function Nav() {
             <a
               href={STUDIO.phoneHref}
               aria-label={`Call the studio at ${STUDIO.phoneDisplay}`}
-              className="w-11 h-11 rounded-full border border-cream/25 flex items-center justify-center text-cream"
+              className="w-11 h-11 rounded-full border border-charcoal/15 flex items-center justify-center text-charcoal"
             >
               <Icon name="lucide:phone" size={19} />
             </a>
@@ -142,7 +138,7 @@ export default function Nav() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-3 top-[5.5rem] z-50 rounded-[1.25rem] bg-charcoal p-4 shadow-frame md:hidden"
+              className="fixed inset-x-3 top-[5.5rem] z-50 rounded-[1.25rem] bg-cream border border-charcoal/10 p-4 shadow-frame md:hidden"
               aria-label="Mobile"
             >
               {NAV_LINKS.map(({ href, label }, i) => (
@@ -157,8 +153,8 @@ export default function Nav() {
                     onClick={() => setOpen(false)}
                     className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-medium ${
                       isActive(pathname, href)
-                        ? 'bg-gold/15 text-gold'
-                        : 'text-cream/70 hover:bg-cream/5'
+                        ? 'bg-terra/10 text-terra-dark'
+                        : 'text-charcoal/70 hover:bg-charcoal/5'
                     }`}
                   >
                     {label}
@@ -173,7 +169,7 @@ export default function Nav() {
               >
                 Book a Class
               </Link>
-              <p className="text-center text-cream/50 text-sm mt-4">
+              <p className="text-center text-charcoal/50 text-sm mt-4">
                 {STUDIO.addressShort} · {STUDIO.phoneDisplay}
               </p>
             </motion.nav>

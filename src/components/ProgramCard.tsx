@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Card, Chip } from '@heroui/react'
+import { Card } from '@heroui/react'
 import Icon from '@/components/Icon'
 import type { ProgramMeta } from '@/lib/classes'
 
@@ -29,12 +29,6 @@ export default function ProgramCard({
           className="object-cover"
         />
         <div className="absolute inset-0 bg-charcoal/10 group-hover:bg-charcoal/0 transition-colors duration-500" />
-        <Chip
-          className="absolute top-4 left-4 bg-charcoal/85 text-cream backdrop-blur"
-          size="sm"
-        >
-          <Chip.Label>{program.level}</Chip.Label>
-        </Chip>
       </div>
       <Card.Header className="px-6 pt-5 pb-0">
         <Card.Title className={`font-serif text-2xl font-semibold ${dark ? 'text-cream' : 'text-charcoal'}`}>
@@ -50,6 +44,10 @@ export default function ProgramCard({
             dark ? 'text-cream/50' : 'text-charcoal/50'
           }`}
         >
+          <span className="inline-flex items-center gap-1.5">
+            <Icon name="lucide:signal" size={16} className="text-terra" />
+            {program.level}
+          </span>
           <span className="inline-flex items-center gap-1.5">
             <Icon name="lucide:clock" size={16} className="text-terra" />
             {program.duration}

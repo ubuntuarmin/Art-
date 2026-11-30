@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { Chip } from '@heroui/react'
 import ScrollReveal from '@/components/ScrollReveal'
 import SplitTextReveal from '@/components/SplitTextReveal'
 import BookingButtons from '@/components/Booking'
@@ -106,14 +105,11 @@ export default async function LandingPage({ params }: PageProps) {
           </ScrollReveal>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-8">
             <div>
-              <ScrollReveal direction="none">
-                <p className="eyebrow text-gold">Katy, TX · {program.categoryLabel}</p>
-              </ScrollReveal>
               <SplitTextReveal
                 as="h1"
                 onMount
                 delay={0.1}
-                className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-5"
+                className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05]"
               >
                 {landing.h1}
               </SplitTextReveal>
@@ -133,7 +129,7 @@ export default async function LandingPage({ params }: PageProps) {
               </ScrollReveal>
             </div>
             <ScrollReveal direction="right" delay={0.25}>
-              <div className="frame-mat rotate-1">
+              <div className="frame-mat">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
                   <Image
                     src={program.image}
@@ -169,20 +165,11 @@ export default async function LandingPage({ params }: PageProps) {
       <section className="section-pad bg-cream">
         <div className="wrap grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-10 items-start">
           <ScrollReveal>
-            <p className="eyebrow text-terra-dark">Class Overview</p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-4">
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               About this {program.category === 'events' ? 'event' : 'class'}
             </h2>
             <p className="text-charcoal/70 text-lg leading-relaxed mt-6">{landing.overview}</p>
             <p className="text-charcoal/70 text-lg leading-relaxed mt-4">{landing.why}</p>
-            <div className="flex flex-wrap gap-2.5 mt-8">
-              <Chip className="bg-terra/10 text-terra-dark" size="lg">
-                <Chip.Label>{program.schedule}</Chip.Label>
-              </Chip>
-              <Chip className="bg-gold/15 text-charcoal" size="lg">
-                <Chip.Label>{program.price}</Chip.Label>
-              </Chip>
-            </div>
           </ScrollReveal>
           <ScrollReveal delay={0.12}>
             <div className="bg-white rounded-2xl p-7 sm:p-8 shadow-lift">
@@ -211,8 +198,7 @@ export default async function LandingPage({ params }: PageProps) {
       <section className="section-pad bg-paper !pt-12">
         <div className="wrap">
           <ScrollReveal>
-            <p className="eyebrow text-terra-dark">How It Works</p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-4">
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               How this {program.category === 'events' ? 'session' : 'class'} works
             </h2>
           </ScrollReveal>
@@ -247,8 +233,7 @@ export default async function LandingPage({ params }: PageProps) {
       <section className="section-pad bg-charcoal text-cream">
         <div className="wrap">
           <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
-            <p className="eyebrow text-gold justify-center">What People Say</p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               Loved by Katy Families
             </h2>
           </ScrollReveal>
@@ -262,8 +247,7 @@ export default async function LandingPage({ params }: PageProps) {
       <section className="section-pad bg-cream !pt-12">
         <div className="wrap grid grid-cols-1 lg:grid-cols-[1fr_1.7fr] gap-12">
           <ScrollReveal>
-            <p className="eyebrow text-terra-dark">Good to Know</p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-4">
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               Frequently Asked Questions
             </h2>
             <p className="text-charcoal/70 text-lg leading-relaxed mt-5">

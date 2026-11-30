@@ -6,11 +6,10 @@ export default function NotFound() {
   return (
     <section className="bg-charcoal text-cream">
       <div className="wrap px-6 pt-44 pb-28 text-center">
-        <p className="eyebrow text-gold justify-center">404</p>
-        <h1 className="font-serif text-5xl sm:text-6xl font-semibold mt-6">
+        <h1 className="font-serif text-5xl sm:text-6xl font-semibold">
           This canvas is blank
         </h1>
-        <p className="text-cream/65 text-lg leading-relaxed mt-5 max-w-xl mx-auto">
+        <p className="text-cream/70 text-lg leading-relaxed mt-5 max-w-xl mx-auto">
           The page you&apos;re looking for doesn&apos;t exist. Explore our classes, browse
           the gallery, or contact the studio at {STUDIO.addressShort}.
         </p>

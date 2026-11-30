@@ -27,14 +27,11 @@ export default function ClassesPage() {
       {/* ================= HERO ================= */}
       <section className="relative bg-charcoal text-cream overflow-hidden">
         <div className="wrap px-6 pt-36 pb-16 sm:pt-44 lg:pt-48 text-center">
-          <ScrollReveal direction="none">
-            <p className="eyebrow text-gold justify-center">Classes in Katy, TX</p>
-          </ScrollReveal>
           <SplitTextReveal
             as="h1"
             onMount
             delay={0.1}
-            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-6 max-w-4xl mx-auto"
+            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] max-w-4xl mx-auto"
           >
             Lessons in Katy, TX for Every Artist
           </SplitTextReveal>
@@ -43,23 +40,19 @@ export default function ClassesPage() {
               Browse our full range of art classes, from introductory workshops to advanced
               ongoing courses. All skill levels welcome, all materials can be provided.
             </p>
-            <p className="inline-flex items-center gap-2.5 mt-7 rounded-full border border-cream/20 px-5 py-2.5 text-cream/70">
-              <Icon name="lucide:calendar-clock" size={18} className="text-gold" />
-              Classes run Monday through Saturday. Book in advance, popular sessions fill
-              quickly.
+            <p className="text-cream/50 mt-4 max-w-2xl mx-auto">
+              Classes run Monday through Saturday, and popular sessions fill quickly, so
+              book in advance to save your spot.
             </p>
           </ScrollReveal>
           <ScrollReveal delay={0.45}>
             <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mt-12">
               {[
-                { src: '/images/sub_page/oil.jpeg', alt: 'Oil painting class at Beyond the Canvas', tilt: '-rotate-2' },
-                { src: '/images/sub_page/summer.jpg', alt: 'Summer art camp at Beyond the Canvas', tilt: 'rotate-1' },
-                { src: '/images/sub_page/craft.jpg', alt: 'Crafting workshop at Beyond the Canvas', tilt: 'rotate-2' },
+                { src: '/images/sub_page/oil.jpeg', alt: 'Oil painting class at Beyond the Canvas' },
+                { src: '/images/sub_page/summer.jpg', alt: 'Summer art camp at Beyond the Canvas' },
+                { src: '/images/sub_page/craft.jpg', alt: 'Crafting workshop at Beyond the Canvas' },
               ].map((photo) => (
-                <div
-                  key={photo.src}
-                  className={`frame-mat ${photo.tilt} hover:rotate-0 transition-transform duration-500`}
-                >
+                <div key={photo.src} className="frame-mat">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
                     <Image
                       src={photo.src}
@@ -99,8 +92,7 @@ export default function ClassesPage() {
       <section className="section-pad bg-cream !pt-12">
         <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-paper rounded-[1.25rem] p-8 sm:p-12">
           <ScrollReveal>
-            <p className="eyebrow text-terra-dark">Private & Group Art Events</p>
-            <h2 className="font-serif text-4xl font-semibold leading-tight mt-4">
+            <h2 className="font-serif text-4xl font-semibold leading-tight">
               Celebrate Creatively, Together
             </h2>
             <p className="text-charcoal/70 text-lg leading-relaxed mt-5">

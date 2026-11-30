@@ -325,14 +325,11 @@ export default function ContactPage() {
       {/* ================= HERO ================= */}
       <section className="relative bg-charcoal text-cream overflow-hidden">
         <div className="wrap px-6 pt-36 pb-16 sm:pt-44 lg:pt-48 text-center">
-          <ScrollReveal direction="none">
-            <p className="eyebrow text-gold justify-center">Get in Touch</p>
-          </ScrollReveal>
           <SplitTextReveal
             as="h1"
             onMount
             delay={0.1}
-            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-6 max-w-3xl mx-auto"
+            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] max-w-3xl mx-auto"
           >
             Art Studio in Katy, TX — Contact Beyond the Canvas
           </SplitTextReveal>
@@ -462,8 +459,7 @@ export default function ContactPage() {
       <section className="section-pad bg-paper !pt-12">
         <div className="wrap grid grid-cols-1 lg:grid-cols-[1fr_1.7fr] gap-12">
           <ScrollReveal>
-            <p className="eyebrow text-terra-dark">Before You Book</p>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               Katy Art Class Booking FAQ
             </h2>
             <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
