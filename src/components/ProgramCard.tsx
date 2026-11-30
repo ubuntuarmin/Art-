@@ -14,10 +14,10 @@ export default function ProgramCard({
 }) {
   return (
     <Card
-      className={`heroui-scope group h-full overflow-hidden rounded-2xl border-0 ${
+      className={`heroui-scope group h-full overflow-hidden rounded-2xl border-0 transition-shadow duration-500 ${
         dark
           ? 'bg-white/5 text-cream'
-          : 'bg-white text-charcoal shadow-[0_24px_50px_-30px_rgba(28,28,28,0.35)]'
+          : 'bg-white text-charcoal shadow-lift hover:shadow-frame'
       }`}
     >
       <div className="relative h-52 overflow-hidden">
@@ -26,7 +26,7 @@ export default function ProgramCard({
           alt={`${program.title} at Beyond the Canvas Art Studio in Katy, TX`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-opacity duration-700"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-charcoal/10 group-hover:bg-charcoal/0 transition-colors duration-500" />
         <Chip
@@ -42,12 +42,12 @@ export default function ProgramCard({
         </Card.Title>
       </Card.Header>
       <Card.Content className="px-6 pt-2">
-        <p className={`leading-relaxed ${dark ? 'text-cream/65' : 'text-charcoal/65'}`}>
+        <p className={`leading-relaxed ${dark ? 'text-cream/70' : 'text-charcoal/70'}`}>
           {program.cardDescription}
         </p>
         <div
           className={`flex flex-wrap gap-x-5 gap-y-2 mt-4 text-sm ${
-            dark ? 'text-cream/55' : 'text-charcoal/55'
+            dark ? 'text-cream/50' : 'text-charcoal/50'
           }`}
         >
           <span className="inline-flex items-center gap-1.5">
@@ -61,7 +61,7 @@ export default function ProgramCard({
         </div>
       </Card.Content>
       <Card.Footer className="px-6 pb-6 pt-4 mt-auto flex items-center justify-between gap-3">
-        <p className="font-serif text-lg font-semibold text-terra">{program.price}</p>
+        <p className="font-serif text-lg font-semibold text-terra-dark">{program.price}</p>
         <Link
           href={`/${program.slug}`}
           className={`inline-flex items-center gap-1.5 font-semibold transition-colors ${

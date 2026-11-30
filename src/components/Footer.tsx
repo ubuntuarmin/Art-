@@ -30,7 +30,7 @@ export default function Footer() {
             </span>
           </Link>
           <p className="text-gold text-sm font-medium mt-3">Art Studio by Farnaz Amin</p>
-          <p className="text-cream/60 leading-relaxed mt-4">
+          <p className="text-cream/50 leading-relaxed mt-4">
             A creative space for all ages to explore and grow through art, in the heart of
             Katy, Texas.
           </p>
@@ -49,7 +49,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${STUDIO.name} on ${s.label}`}
-                className="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center text-cream/80 hover:bg-terra hover:border-terra hover:text-white transition-colors duration-300"
+                className="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center text-cream/80 hover:bg-terra-dark hover:border-terra-dark hover:text-white transition-colors duration-300"
               >
                 <Icon name={s.icon} size={19} />
               </a>
@@ -59,7 +59,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Review us on Google"
-              className="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center text-cream/80 hover:bg-terra hover:border-terra hover:text-white transition-colors duration-300"
+              className="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center text-cream/80 hover:bg-terra-dark hover:border-terra-dark hover:text-white transition-colors duration-300"
             >
               <Icon name="tabler:brand-google" size={19} />
             </a>
@@ -76,7 +76,7 @@ export default function Footer() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="text-cream/65 hover:text-cream transition-colors"
+                  className="text-cream/70 hover:text-cream transition-colors"
                 >
                   {label}
                 </Link>
@@ -91,11 +91,11 @@ export default function Footer() {
             Classes in Katy, TX
           </h3>
           <ul className="space-y-3">
-            {PROGRAMS.slice(0, 7).map((p) => (
+            {PROGRAMS.map((p) => (
               <li key={p.slug}>
                 <Link
                   href={`/${p.slug}`}
-                  className="text-cream/65 hover:text-cream transition-colors"
+                  className="text-cream/70 hover:text-cream transition-colors"
                 >
                   {p.title}
                 </Link>
@@ -109,7 +109,7 @@ export default function Footer() {
           <h3 className="text-gold font-semibold text-base mb-5">
             Visit the Studio
           </h3>
-          <address className="not-italic space-y-4 text-cream/65">
+          <address className="not-italic space-y-4 text-cream/70">
             <p className="flex gap-3">
               <Icon name="lucide:map-pin" size={19} className="text-terra shrink-0 mt-0.5" />
               <span>
@@ -143,7 +143,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="mx-auto max-w-7xl px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-cream/45">
+        <div className="mx-auto max-w-7xl px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-cream/50">
           <span>
             © {new Date().getFullYear()} Beyond the Canvas Art Studio — Farnaz Amin. All
             rights reserved.

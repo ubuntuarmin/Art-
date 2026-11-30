@@ -60,8 +60,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: SOCIAL_IMAGE_PATH,
-        width: 1200,
-        height: 630,
+        width: 900,
+        height: 679,
         alt: 'Artwork from Beyond the Canvas Art Studio in Katy, TX',
       },
     ],
@@ -84,12 +84,20 @@ export const viewport: Viewport = {
    fabricated Los Angeles address and phone number in this schema). */
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': ['ArtGallery', 'LocalBusiness'],
+  '@type': ['ArtSchool', 'ArtGallery', 'LocalBusiness'],
+  '@id': `${SITE_URL}/#studio`,
   name: SITE_NAME,
   url: SITE_URL,
+  description: DEFAULT_DESCRIPTION,
   image: absoluteUrl(SOCIAL_IMAGE_PATH),
+  logo: absoluteUrl('/images/byond--140x89.webp'),
   telephone: '+1-832-287-4323',
   email: STUDIO.email,
+  founder: {
+    '@type': 'Person',
+    name: 'Farnaz Amin',
+    jobTitle: 'Founder & Head Art Instructor',
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: '25031 Westheimer Pkwy Ste 920',
@@ -98,6 +106,13 @@ const localBusinessSchema = {
     postalCode: '77494',
     addressCountry: 'US',
   },
+  // Coordinates taken from the studio's own Google Maps embed (src/lib/site.ts)
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 29.744859575075896,
+    longitude: -95.79674142283804,
+  },
+  hasMap: STUDIO.mapsUrl,
   areaServed: { '@type': 'City', name: 'Katy' },
   openingHoursSpecification: [
     {

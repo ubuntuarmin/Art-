@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import ScrollReveal from '@/components/ScrollReveal'
 import SplitTextReveal from '@/components/SplitTextReveal'
 import ClassesGrid from '@/components/ClassesGrid'
@@ -38,31 +39,55 @@ export default function ClassesPage() {
             Lessons in Katy, TX for Every Artist
           </SplitTextReveal>
           <ScrollReveal delay={0.35}>
-            <p className="text-cream/65 text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl mx-auto">
+            <p className="text-cream/70 text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl mx-auto">
               Browse our full range of art classes, from introductory workshops to advanced
               ongoing courses. All skill levels welcome, all materials can be provided.
             </p>
-            <p className="inline-flex items-center gap-2.5 mt-7 rounded-full border border-cream/20 px-5 py-2.5 text-cream/75">
+            <p className="inline-flex items-center gap-2.5 mt-7 rounded-full border border-cream/20 px-5 py-2.5 text-cream/70">
               <Icon name="lucide:calendar-clock" size={18} className="text-gold" />
               Classes run Monday through Saturday. Book in advance, popular sessions fill
               quickly.
             </p>
           </ScrollReveal>
+          <ScrollReveal delay={0.45}>
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mt-12">
+              {[
+                { src: '/images/sub_page/oil.jpeg', alt: 'Oil painting class at Beyond the Canvas', tilt: '-rotate-2' },
+                { src: '/images/sub_page/summer.jpg', alt: 'Summer art camp at Beyond the Canvas', tilt: 'rotate-1' },
+                { src: '/images/sub_page/craft.jpg', alt: 'Crafting workshop at Beyond the Canvas', tilt: 'rotate-2' },
+              ].map((photo) => (
+                <div
+                  key={photo.src}
+                  className={`frame-mat ${photo.tilt} hover:rotate-0 transition-transform duration-500`}
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 768px) 33vw, 240px"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* ================= GRID ================= */}
-      <section className="section-pad bg-paper !pt-14">
+      <section className="section-pad bg-paper !pt-12">
         <div className="wrap">
           <ClassesGrid />
 
           {/* Legacy stat strip */}
           <ScrollReveal>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-terra rounded-2xl overflow-hidden mt-16 shadow-[0_25px_50px_-25px_rgba(28,28,28,0.45)]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-terra-dark rounded-2xl overflow-hidden mt-16 shadow-lift">
               {STRIP.map((s) => (
-                <div key={s.small} className="bg-terra text-white px-6 py-8 text-center">
+                <div key={s.small} className="bg-terra-dark text-white px-6 py-8 text-center">
                   <p className="font-serif text-3xl font-semibold mt-3">{s.big}</p>
-                  <p className="text-white/75 mt-1">{s.small}</p>
+                  <p className="text-white/80 mt-1">{s.small}</p>
                 </div>
               ))}
             </div>
@@ -71,10 +96,10 @@ export default function ClassesPage() {
       </section>
 
       {/* ================= PRIVATE EVENTS ================= */}
-      <section className="section-pad bg-cream !pt-2">
-        <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-paper rounded-[2rem] p-8 sm:p-12">
+      <section className="section-pad bg-cream !pt-12">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-paper rounded-[1.25rem] p-8 sm:p-12">
           <ScrollReveal>
-            <p className="eyebrow text-terra">Private & Group Art Events</p>
+            <p className="eyebrow text-terra-dark">Private & Group Art Events</p>
             <h2 className="font-serif text-4xl font-semibold leading-tight mt-4">
               Celebrate Creatively, Together
             </h2>
@@ -92,7 +117,7 @@ export default function ClassesPage() {
               {EVENT_BULLETS.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3.5 bg-white rounded-2xl px-5 py-4 text-charcoal/80 shadow-[0_14px_30px_-22px_rgba(28,28,28,0.4)]"
+                  className="flex items-start gap-3.5 bg-white rounded-2xl px-5 py-4 text-charcoal shadow-card"
                 >
                   <span className="w-6 h-6 rounded-full bg-terra/12 text-terra flex items-center justify-center shrink-0 mt-0.5">
                     <Icon name="lucide:check" size={15} />
@@ -106,13 +131,13 @@ export default function ClassesPage() {
       </section>
 
       {/* ================= HELP CHOOSING ================= */}
-      <section className="section-pad bg-charcoal text-cream text-center !pt-16">
+      <section className="section-pad bg-charcoal text-cream text-center !pt-12">
         <div className="wrap max-w-2xl">
           <ScrollReveal>
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               Need Help Choosing a Class?
             </h2>
-            <p className="text-cream/60 text-lg leading-relaxed mt-5">
+            <p className="text-cream/50 text-lg leading-relaxed mt-5">
               Contact our Katy studio and we&apos;ll recommend the best class for your
               goals, schedule, and experience level.
             </p>

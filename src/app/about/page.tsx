@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Chip } from '@heroui/react'
 import ScrollReveal from '@/components/ScrollReveal'
 import SplitTextReveal from '@/components/SplitTextReveal'
+import Stats from '@/components/Stats'
 import Icon from '@/components/Icon'
 
 const VALUES = [
@@ -88,12 +88,12 @@ export default function AboutPage() {
               as="h1"
               onMount
               delay={0.1}
-              className="font-serif text-6xl sm:text-7xl font-semibold leading-[1.02] mt-6"
+              className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-6"
             >
               Farnaz Amin
             </SplitTextReveal>
             <ScrollReveal delay={0.3}>
-              <p className="text-gold font-serif italic text-2xl mt-4">
+              <p className="text-gold font-serif text-2xl mt-4">
                 Founder &amp; Studio Director
               </p>
               <p className="text-cream/70 text-lg sm:text-xl leading-relaxed mt-6">
@@ -102,15 +102,6 @@ export default function AboutPage() {
                 school, she has exhibited her work internationally and won several awards.
                 For her, art isn&apos;t just a skill — it&apos;s a way of life.
               </p>
-              <div className="flex flex-wrap gap-2.5 mt-8">
-                {['25+ Years Teaching', "Int'l Exhibitions", 'All Ages Welcome', 'Award Winning Artist'].map(
-                  (chip) => (
-                    <Chip key={chip} className="bg-white/8 text-cream border border-white/15" size="lg">
-                      <Chip.Label className="font-medium">{chip}</Chip.Label>
-                    </Chip>
-                  ),
-                )}
-              </div>
             </ScrollReveal>
           </div>
           <ScrollReveal direction="right" delay={0.2}>
@@ -148,7 +139,7 @@ export default function AboutPage() {
           </ScrollReveal>
           <div>
             <ScrollReveal>
-              <p className="eyebrow text-terra">Her Story</p>
+              <p className="eyebrow text-terra-dark">Her Story</p>
               <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
                 From Los Angeles to the World
               </h2>
@@ -202,12 +193,26 @@ export default function AboutPage() {
                     }`}
                   >
                     <h4 className="font-serif text-2xl font-semibold">{step.title}</h4>
-                    <p className="text-charcoal/65 leading-relaxed mt-2">{step.text}</p>
+                    <p className="text-charcoal/70 leading-relaxed mt-2">{step.text}</p>
                   </div>
                 </div>
               </ScrollReveal>
             ))}
           </div>
+        </div>
+
+        <div className="wrap mt-20">
+          <ScrollReveal>
+            <Stats
+              dark={false}
+              items={[
+                { value: 25, suffix: '+', label: 'Years of teaching' },
+                { value: 10, suffix: '', label: 'Classes, camps & events' },
+                { value: 6, suffix: '', label: 'Mediums to learn' },
+                { value: 25, suffix: '', label: 'Guests at private events' },
+              ]}
+            />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -224,11 +229,11 @@ export default function AboutPage() {
             {VALUES.map((value, i) => (
               <ScrollReveal key={value.title} delay={(i % 3) * 0.09} className="h-full">
                 <div className="h-full rounded-2xl bg-white/5 border border-white/10 p-7 hover:border-gold/35 transition-colors">
-                  <span className="w-12 h-12 rounded-full bg-terra/20 text-terra flex items-center justify-center">
+                  <span className="w-12 h-12 rounded-full bg-terra/20 flex items-center justify-center">
                     <Icon name={value.icon} size={22} className="text-gold" />
                   </span>
                   <h3 className="font-serif text-2xl font-semibold mt-5">{value.title}</h3>
-                  <p className="text-cream/60 leading-relaxed mt-3">{value.text}</p>
+                  <p className="text-cream/50 leading-relaxed mt-3">{value.text}</p>
                 </div>
               </ScrollReveal>
             ))}
@@ -241,7 +246,7 @@ export default function AboutPage() {
         <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div>
             <ScrollReveal>
-              <p className="eyebrow text-terra">The Studio</p>
+              <p className="eyebrow text-terra-dark">The Studio</p>
               <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
                 Designed to Inspire
               </h2>
@@ -265,7 +270,7 @@ export default function AboutPage() {
               {STUDIO_FEATURES.map((feature) => (
                 <li
                   key={feature}
-                  className="flex items-start gap-3 bg-white rounded-2xl px-5 py-4 shadow-[0_16px_35px_-25px_rgba(28,28,28,0.4)] text-charcoal/80"
+                  className="flex items-start gap-3 bg-white rounded-2xl px-5 py-4 shadow-card text-charcoal"
                 >
                   <span className="w-6 h-6 rounded-full bg-terra/12 text-terra flex items-center justify-center shrink-0 mt-0.5">
                     <Icon name="lucide:check" size={15} />
@@ -285,7 +290,7 @@ export default function AboutPage() {
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
               More Than a Studio. A Community.
             </h2>
-            <p className="text-charcoal/65 text-lg leading-relaxed mt-5">
+            <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
               Beyond the Canvas is home to a vibrant creative community: students who
               become friends, who inspire each other, who share their artistic journeys.
               Come for the classes; stay for the people.

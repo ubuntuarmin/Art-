@@ -31,7 +31,7 @@ export default function ClassesGrid() {
                 size="lg"
                 className={`cursor-pointer whitespace-nowrap transition-colors ${
                   selected
-                    ? 'bg-terra text-white'
+                    ? 'bg-terra-dark text-white'
                     : 'bg-white text-charcoal/70 hover:bg-terra/10'
                 }`}
               >

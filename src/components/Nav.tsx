@@ -53,8 +53,8 @@ export default function Nav() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className={`pointer-events-auto mx-auto max-w-5xl rounded-full pl-5 pr-2.5 sm:pl-7 sm:pr-3 py-2.5 flex items-center justify-between gap-3 transition-colors duration-500 ${
             scrolled
-              ? 'bg-[#1c1c1c]/92 shadow-[0_18px_45px_-15px_rgba(28,28,28,0.55)] backdrop-blur-xl'
-              : 'bg-[#1c1c1c]/78 shadow-[0_10px_35px_-15px_rgba(28,28,28,0.45)] backdrop-blur-md'
+              ? 'bg-charcoal/90 shadow-lift backdrop-blur-xl'
+              : 'bg-charcoal/80 shadow-card backdrop-blur-md'
           }`}
         >
           <Link
@@ -80,10 +80,10 @@ export default function Nav() {
                 key={href}
                 href={href}
                 aria-current={isActive(pathname, href) ? 'page' : undefined}
-                className={`relative rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors duration-200 ${
+                className={`relative rounded-full px-4 py-2 text-base font-medium transition-colors duration-200 ${
                   isActive(pathname, href)
                     ? 'text-charcoal'
-                    : 'text-cream/75 hover:text-cream'
+                    : 'text-cream/70 hover:text-cream'
                 }`}
               >
                 {isActive(pathname, href) && (
@@ -96,7 +96,7 @@ export default function Nav() {
                 <span className="relative z-10">{label}</span>
               </Link>
             ))}
-            <Link href="/contact" className="btn-terra ml-3 !px-5 !py-2.5 !text-[0.95rem]">
+            <Link href="/contact" className="btn-terra ml-3 !px-6 !py-3 !text-base">
               Book Now
             </Link>
           </nav>
@@ -142,7 +142,7 @@ export default function Nav() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-3 top-[5.5rem] z-50 rounded-3xl bg-[#1c1c1c] p-4 shadow-2xl md:hidden"
+              className="fixed inset-x-3 top-[5.5rem] z-50 rounded-[1.25rem] bg-charcoal p-4 shadow-frame md:hidden"
               aria-label="Mobile"
             >
               {NAV_LINKS.map(({ href, label }, i) => (
@@ -158,7 +158,7 @@ export default function Nav() {
                     className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-lg font-medium ${
                       isActive(pathname, href)
                         ? 'bg-gold/15 text-gold'
-                        : 'text-cream/85 hover:bg-cream/5'
+                        : 'text-cream/70 hover:bg-cream/5'
                     }`}
                   >
                     {label}

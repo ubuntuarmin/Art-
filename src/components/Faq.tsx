@@ -17,8 +17,8 @@ export default function Faq({
 }) {
   return (
     <Accordion
-      className={`heroui-scope w-full rounded-3xl px-2 sm:px-4 ${
-        dark ? 'bg-white/5' : 'bg-white shadow-[0_20px_50px_-30px_rgba(28,28,28,0.35)]'
+      className={`heroui-scope w-full rounded-[1.25rem] px-2 sm:px-4 ${
+        dark ? 'bg-white/5' : 'bg-white shadow-lift'
       }`}
       variant="surface"
     >

@@ -1,6 +1,7 @@
 'use client'
 import { Suspense, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
@@ -107,10 +108,10 @@ function ContactForm() {
         role="status"
       >
         <span className="w-16 h-16 rounded-full bg-terra/12 text-terra inline-flex items-center justify-center">
-          <Icon name="lucide:party-popper" size={30} />
+          <Icon name="lucide:check" size={30} />
         </span>
-        <h3 className="font-serif text-3xl font-semibold text-charcoal mt-6">Message Received!</h3>
-        <p className="text-charcoal/65 text-lg leading-relaxed mt-3 max-w-md mx-auto">
+        <h3 className="font-serif text-3xl font-semibold text-charcoal mt-6">Message received</h3>
+        <p className="text-charcoal/70 text-lg leading-relaxed mt-3 max-w-md mx-auto">
           Thank you for getting in touch. We&apos;ll respond to your enquiry within one
           business day. In the meantime, feel free to browse our full class schedule.
         </p>
@@ -294,7 +295,7 @@ function ContactForm() {
       <Button
         type="submit"
         isDisabled={status === 'sending'}
-        className="bg-terra text-white font-semibold rounded-full w-full h-13 text-lg shadow-[0_12px_28px_-12px_rgba(28,28,28,0.45)] hover:brightness-110 disabled:opacity-60"
+        className="bg-terra-dark text-white font-semibold rounded-full w-full h-13 text-lg shadow-[0_8px_16px_-8px_rgba(28,28,28,0.4)] hover:bg-terra transition-colors disabled:opacity-60"
       >
         {status === 'sending' ? 'Sending…' : 'Send My Enquiry'}
         <Icon name="lucide:send" size={18} />
@@ -331,12 +332,12 @@ export default function ContactPage() {
             as="h1"
             onMount
             delay={0.1}
-            className="font-serif text-5xl sm:text-6xl font-semibold leading-[1.08] mt-6 max-w-3xl mx-auto"
+            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-6 max-w-3xl mx-auto"
           >
             Art Studio in Katy, TX — Contact Beyond the Canvas
           </SplitTextReveal>
           <ScrollReveal delay={0.35}>
-            <p className="text-cream/65 text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl mx-auto">
+            <p className="text-cream/70 text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl mx-auto">
               Ready to start creating? Fill out the form below to enquire about classes,
               private events, birthday parties, or just say hello. We respond to all
               enquiries within one business day.
@@ -346,16 +347,16 @@ export default function ContactPage() {
       </section>
 
       {/* ================= FORM + INFO ================= */}
-      <section className="section-pad bg-cream !pt-14">
+      <section className="section-pad bg-cream !pt-12">
         <div className="wrap grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-10 items-start">
           <ScrollReveal direction="left">
-            <Card className="heroui-scope bg-white rounded-[1.25rem] border-0 shadow-[0_30px_60px_-35px_rgba(28,28,28,0.4)] p-7 sm:p-10">
+            <Card className="heroui-scope bg-white rounded-[1.25rem] border-0 shadow-frame p-7 sm:p-10">
               <h2 className="font-serif text-3xl font-semibold text-charcoal">Send Us a Message</h2>
-              <p className="text-charcoal/60 mt-2 mb-8">
+              <p className="text-charcoal/50 mt-2 mb-8">
                 Fill in the form and we&apos;ll be in touch within one business day.
               </p>
               <Suspense
-                fallback={<p className="text-charcoal/40 py-10 text-center">Loading form…</p>}
+                fallback={<p className="text-charcoal/50 py-10 text-center">Loading form…</p>}
               >
                 <ContactForm />
               </Suspense>
@@ -371,7 +372,7 @@ export default function ContactPage() {
                     <Icon name="lucide:map-pin" size={21} className="text-terra shrink-0 mt-0.5" />
                     <span>
                       <span className="font-semibold block">Address</span>
-                      <span className="text-cream/60">
+                      <span className="text-cream/50">
                         {STUDIO.addressLines[0]}
                         <br />
                         {STUDIO.addressLines[1]}
@@ -405,7 +406,7 @@ export default function ContactPage() {
                   <dl className="mt-4 space-y-2.5">
                     {STUDIO.hours.map((h) => (
                       <div key={h.days} className="flex justify-between gap-4">
-                        <dt className="text-cream/55">{h.days}</dt>
+                        <dt className="text-cream/50">{h.days}</dt>
                         <dd className="font-medium text-right">{h.time}</dd>
                       </div>
                     ))}
@@ -421,7 +422,7 @@ export default function ContactPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${STUDIO.name} on ${s.label}`}
-                        className="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center text-cream/80 hover:bg-terra hover:border-terra hover:text-white transition-colors"
+                        className="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center text-cream/80 hover:bg-terra-dark hover:border-terra-dark hover:text-white transition-colors"
                       >
                         <Icon name={s.icon} size={19} />
                       </a>
@@ -431,7 +432,18 @@ export default function ContactPage() {
               </div>
             </ScrollReveal>
             <ScrollReveal direction="right" delay={0.1}>
-              <div className="rounded-[1.25rem] overflow-hidden shadow-[0_24px_50px_-30px_rgba(28,28,28,0.45)]">
+              <div className="rounded-[1.25rem] overflow-hidden shadow-lift">
+                <Image
+                  src="/images/index/teen_1.webp"
+                  alt="Teen students painting during a class at Beyond the Canvas in Katy, TX"
+                  width={800}
+                  height={600}
+                  className="w-full h-56 object-cover block"
+                />
+              </div>
+            </ScrollReveal>
+            <ScrollReveal direction="right" delay={0.15}>
+              <div className="rounded-[1.25rem] overflow-hidden shadow-lift">
                 <iframe
                   src={STUDIO.mapsEmbedUrl}
                   title="Map — Beyond the Canvas Art Studio, 25031 Westheimer Pkwy Ste 920, Katy, TX 77494"
@@ -447,14 +459,14 @@ export default function ContactPage() {
       </section>
 
       {/* ================= FAQ ================= */}
-      <section className="section-pad bg-paper !pt-4">
+      <section className="section-pad bg-paper !pt-12">
         <div className="wrap grid grid-cols-1 lg:grid-cols-[1fr_1.7fr] gap-12">
           <ScrollReveal>
-            <p className="eyebrow text-terra">Before You Book</p>
+            <p className="eyebrow text-terra-dark">Before You Book</p>
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
               Katy Art Class Booking FAQ
             </h2>
-            <p className="text-charcoal/65 text-lg leading-relaxed mt-5">
+            <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
               Everything you need to know before your first session.
             </p>
           </ScrollReveal>

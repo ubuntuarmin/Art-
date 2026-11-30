@@ -1,31 +1,21 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Icon from '@/components/Icon'
 import { TESTIMONIALS } from '@/lib/site'
 
-/** Real Google reviews from the legacy homepage, in a draggable carousel. */
+/**
+ * Real Google reviews from the legacy homepage, in a draggable carousel.
+ * No auto-advance: the reviews change only when the visitor asks, so
+ * nothing on the page moves on its own.
+ */
 export default function Testimonials() {
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
-
-  useEffect(() => {
-    if (paused) return
-    const id = setInterval(
-      () => setActive((a) => (a + 1) % TESTIMONIALS.length),
-      6500,
-    )
-    return () => clearInterval(id)
-  }, [paused])
 
   const t = TESTIMONIALS[active]
 
   return (
-    <div
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      className="max-w-3xl mx-auto text-center"
-    >
+    <div className="max-w-3xl mx-auto text-center">
       <div className="flex justify-center gap-1 mb-6" aria-label="5 star review">
         {Array.from({ length: 5 }).map((_, i) => (
           <Icon key={i} name="lucide:star" size={20} className="text-gold fill-gold" />
@@ -50,12 +40,12 @@ export default function Testimonials() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="cursor-grab active:cursor-grabbing select-none"
           >
-            <blockquote className="font-serif text-xl sm:text-2xl leading-relaxed text-cream/90">
+            <blockquote className="font-serif text-xl sm:text-2xl leading-relaxed text-cream">
               “{t.quote}”
             </blockquote>
             <figcaption className="mt-6">
               <p className="text-gold font-semibold text-lg">{t.name}</p>
-              <p className="text-cream/50">{t.context} · Google review</p>
+              <p className="text-cream/50">{t.context} (Google review)</p>
             </figcaption>
           </motion.figure>
         </AnimatePresence>
@@ -68,16 +58,21 @@ export default function Testimonials() {
         >
           <Icon name="lucide:arrow-left" size={18} />
         </button>
-        <div className="flex gap-2">
+        <div className="flex">
           {TESTIMONIALS.map((item, i) => (
             <button
               key={item.name}
               onClick={() => setActive(i)}
               aria-label={`Show review by ${item.name}`}
-              className={`h-2.5 rounded-full transition-[width,background-color] duration-300 ${
-                i === active ? 'bg-gold w-8' : 'bg-cream/30 w-2.5 hover:bg-cream/50'
-              }`}
-            />
+              aria-current={i === active || undefined}
+              className="flex h-8 w-8 items-center justify-center"
+            >
+              <span
+                className={`h-2.5 rounded-full transition-[width,background-color] duration-300 ${
+                  i === active ? 'bg-gold w-6' : 'bg-cream/30 w-2.5 hover:bg-cream/50'
+                }`}
+              />
+            </button>
           ))}
         </div>
         <button

@@ -50,14 +50,14 @@ export const PROGRAMS: ProgramMeta[] = [
       'Master colour mixing, brushwork, and composition. A thorough introduction covering colour theory, layering (alla prima & glazing), and still-life painting.',
     level: 'All Levels',
     duration: '1.5–2 hrs',
-    group: 'Just you!',
+    group: 'Just you',
     schedule: 'Monday–Saturday · Flexible timing · Once or twice a week',
     price: '$39–50 / session',
     bookingUrl: 'https://cp.mystudio.io/m/?urlparams=8322874323/16404/89985//1766181600',
     supplyBookingUrl: 'https://cp.mystudio.io/m/?urlparams=8322874323/16404/93516//1777563253',
     image: '/images/sub_page/oil.jpeg',
     contactInterest: 'Oil painting',
-    accent: '#C4622D',
+    accent: '#A04E22',
   },
   {
     slug: 'acrylic-classes-katy-tx',
@@ -74,7 +74,7 @@ export const PROGRAMS: ProgramMeta[] = [
     price: 'Contact for pricing',
     image: '/images/Slideshow/2.webp',
     contactInterest: 'Acrylic',
-    accent: '#C4622D',
+    accent: '#A04E22',
   },
   {
     slug: 'watercolor-classes-katy-tx',
@@ -91,7 +91,7 @@ export const PROGRAMS: ProgramMeta[] = [
     price: 'Contact for pricing',
     image: '/images/gallery/g7.jpg.webp',
     contactInterest: 'Water color',
-    accent: '#7A9E7E',
+    accent: '#A04E22',
   },
   {
     slug: 'dot-mandala-katy-tx',
@@ -103,13 +103,13 @@ export const PROGRAMS: ProgramMeta[] = [
       'Create intricate and meditative dot mandalas using various dotting tools and acrylic paints. Learn techniques for symmetry, color blending, and design.',
     level: 'All Levels',
     duration: '2 hrs',
-    group: 'Just you!',
+    group: 'Just you',
     schedule: 'Monday–Saturday · Flexible timing · Once or twice a week',
     price: '$50 / session',
     bookingUrl: 'https://cp.mystudio.io/m/?urlparams=8322874323/16404/89984//1766181600',
     image: '/images/gallery/5.7.webp',
     contactInterest: 'Dot mandala',
-    accent: '#7A5C9E',
+    accent: '#A04E22',
   },
   {
     slug: 'resin-art-classes-katy-tx',
@@ -127,7 +127,7 @@ export const PROGRAMS: ProgramMeta[] = [
     bookingUrl: 'https://cp.mystudio.io/m/?urlparams=8322874323/16404/95761//1785966358',
     image: '/images/gallery/5.4.webp',
     contactInterest: 'Resin Art',
-    accent: '#9B5DE5',
+    accent: '#A04E22',
   },
   {
     slug: 'crafting-classes-katy-tx',
@@ -144,7 +144,7 @@ export const PROGRAMS: ProgramMeta[] = [
     price: 'Contact for pricing',
     image: '/images/sub_page/craft.jpg',
     contactInterest: 'Crafts',
-    accent: '#D4A843',
+    accent: '#A04E22',
   },
   {
     slug: 'summer-art-camp-katy-tx',
@@ -162,7 +162,7 @@ export const PROGRAMS: ProgramMeta[] = [
     bookingUrl: 'https://cp.mystudio.io/e/?=8322874323/16404/813270//1775777052',
     image: '/images/sub_page/summer.jpg',
     contactInterest: 'Other',
-    accent: '#D4A843',
+    accent: '#A04E22',
   },
   {
     slug: 'celebration-art-party-katy-tx',
@@ -179,7 +179,7 @@ export const PROGRAMS: ProgramMeta[] = [
     price: 'Contact for pricing',
     image: '/images/index/girl_young.webp',
     contactInterest: 'Private events',
-    accent: '#C4622D',
+    accent: '#A04E22',
   },
   {
     slug: 'team-building-art-workshop-katy-tx',
@@ -196,7 +196,7 @@ export const PROGRAMS: ProgramMeta[] = [
     price: 'Contact for pricing',
     image: '/images/index/young_man.webp',
     contactInterest: 'Private events',
-    accent: '#7A9E7E',
+    accent: '#A04E22',
   },
   {
     slug: 'date-night-art-class-katy-tx',
@@ -214,7 +214,7 @@ export const PROGRAMS: ProgramMeta[] = [
     bookingUrl: 'https://cp.mystudio.io/e/?=8322874323/16404/769402//1770413274',
     image: '/images/Slideshow/4.1.webp',
     contactInterest: 'Private events',
-    accent: '#B5502A',
+    accent: '#A04E22',
   },
 ]
 

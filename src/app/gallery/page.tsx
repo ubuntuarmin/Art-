@@ -38,9 +38,9 @@ const GALLERY_IMAGES = [
   'new1.webp',
   'new2.webp',
   'new3.webp',
-].map((file) => ({
+].map((file, i, all) => ({
   src: `/images/gallery/${file}`,
-  alt: 'Oil painting by Farnaz Amin at Beyond the Canvas Art Studio, Katy TX',
+  alt: `Original oil painting by Farnaz Amin, artwork ${i + 1} of ${all.length} in the Beyond the Canvas gallery, Katy TX`,
 }))
 
 export default function GalleryPage() {
@@ -87,23 +87,47 @@ export default function GalleryPage() {
             Oil Paintings
           </SplitTextReveal>
           <ScrollReveal delay={0.3}>
-            <p className="text-cream/65 text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl mx-auto">
+            <p className="text-cream/70 text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl mx-auto">
               A beautiful collection of original oil paintings by Farnaz Amin. Every piece
               reflects her unique mastery of light, color, and emotion.
             </p>
+          </ScrollReveal>
+          <ScrollReveal delay={0.45}>
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mt-12">
+              {[
+                { src: '/images/gallery/g9.webp', alt: 'Original oil painting by Farnaz Amin', tilt: '-rotate-2' },
+                { src: '/images/gallery/IMG_8147.webp', alt: 'Oil painting from the Beyond the Canvas gallery', tilt: 'rotate-1' },
+                { src: '/images/gallery/5.5.webp', alt: 'Student artwork at Beyond the Canvas Art Studio', tilt: 'rotate-2' },
+              ].map((photo) => (
+                <div
+                  key={photo.src}
+                  className={`frame-mat ${photo.tilt} hover:rotate-0 transition-transform duration-500`}
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 768px) 33vw, 240px"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </ScrollReveal>
         </div>
       </section>
 
       {/* ================= MASONRY ================= */}
-      <section className="section-pad bg-cream !pt-14">
+      <section className="section-pad bg-cream !pt-12">
         <div className="wrap">
           <div className="columns-2 md:columns-3 gap-5 [column-fill:_balance]">
             {GALLERY_IMAGES.map((img, i) => (
               <ScrollReveal key={img.src} className="mb-5 break-inside-avoid">
                 <button
                   onClick={() => setLightbox(i)}
-                  className="group relative block w-full rounded-2xl overflow-hidden shadow-[0_20px_45px_-28px_rgba(28,28,28,0.5)] focus:outline-none focus-visible:ring-4 focus-visible:ring-terra"
+                  className="group relative block w-full rounded-2xl overflow-hidden shadow-lift focus:outline-none focus-visible:ring-4 focus-visible:ring-terra"
                   aria-label={`View artwork ${i + 1} of ${GALLERY_IMAGES.length} full size`}
                 >
                   <Image
@@ -112,11 +136,11 @@ export default function GalleryPage() {
                     width={800}
                     height={1000}
                     sizes="(max-width: 768px) 50vw, 33vw"
-                    className="w-full h-auto object-cover transition-opacity duration-700"
+                    className="w-full h-auto object-cover"
                     loading={i < 6 ? 'eager' : 'lazy'}
                   />
                   <span className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/25 transition-colors duration-500 flex items-center justify-center">
-                    <span className="w-12 h-12 rounded-full bg-cream text-charcoal items-center justify-center hidden group-hover:flex shadow-xl">
+                    <span className="w-12 h-12 rounded-full bg-cream text-charcoal flex items-center justify-center shadow-lift opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                       <Icon name="lucide:expand" size={20} />
                     </span>
                   </span>
@@ -137,7 +161,7 @@ export default function GalleryPage() {
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-6">
               Enquire About Ordering Artwork
             </h2>
-            <p className="text-cream/65 text-lg leading-relaxed mt-5">
+            <p className="text-cream/70 text-lg leading-relaxed mt-5">
               Interested in buying an original piece or commissioning custom oil painting
               artwork? Enquire about ordering or purchasing today to bring a unique touch
               of creativity into your home.
@@ -202,9 +226,9 @@ export default function GalleryPage() {
                 alt={GALLERY_IMAGES[lightbox].alt}
                 width={1200}
                 height={1500}
-                className="max-h-[82vh] w-auto rounded-2xl shadow-2xl object-contain"
+                className="max-h-[82vh] w-auto rounded-2xl shadow-frame object-contain"
               />
-              <p className="text-center text-cream/60 mt-4">
+              <p className="text-center text-cream/50 mt-4">
                 {lightbox + 1} of {GALLERY_IMAGES.length} · Oil painting by Farnaz Amin
               </p>
             </motion.div>

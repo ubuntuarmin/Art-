@@ -4,32 +4,57 @@ import Image from 'next/image'
 import ScrollReveal from '@/components/ScrollReveal'
 import SplitTextReveal from '@/components/SplitTextReveal'
 import ProgramCard from '@/components/ProgramCard'
+import Marquee from '@/components/Marquee'
 import Testimonials from '@/components/Testimonials'
 import Stats from '@/components/Stats'
 import Faq from '@/components/Faq'
 import Icon from '@/components/Icon'
 import { PROGRAMS } from '@/lib/classes'
 import { HOME_FAQS, STUDIO } from '@/lib/site'
+import { SOCIAL_IMAGE_PATH } from '@/lib/seo'
+
+const HOME_DESCRIPTION =
+  'Beyond the Canvas by Farnaz Amin offers affordable oil painting, sketching, acrylic, watercolor, resin art, camps, and self paced lessons.'
 
 export const metadata: Metadata = {
   title: 'Art Classes in Katy, TX | Beyond the Canvas',
-  description:
-    'Beyond the Canvas by Farnaz Amin offers affordable oil painting, sketching, acrylic, watercolor, resin art, camps, and self paced lessons.',
+  description: HOME_DESCRIPTION,
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Art Classes in Katy, TX | Beyond the Canvas',
-    description:
-      'Beyond the Canvas by Farnaz Amin offers affordable oil painting, sketching, acrylic, watercolor, resin art, camps, and self paced lessons.',
+    description: HOME_DESCRIPTION,
     url: '/',
     type: 'website',
+    images: [
+      {
+        url: SOCIAL_IMAGE_PATH,
+        width: 900,
+        height: 679,
+        alt: 'Students painting at Beyond the Canvas Art Studio in Katy, TX',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Art Classes in Katy, TX | Beyond the Canvas',
+    description: HOME_DESCRIPTION,
+    images: [SOCIAL_IMAGE_PATH],
   },
 }
 
-const GALLERY_PREVIEW = [
-  { src: '/images/gallery/g8-768x956.jpg.webp', alt: 'Oil painting from the Beyond the Canvas gallery' },
-  { src: '/images/gallery/5.2.webp', alt: 'Student artwork at Beyond the Canvas Art Studio' },
-  { src: '/images/gallery/new1.webp', alt: 'Painting by a Beyond the Canvas student' },
-  { src: '/images/gallery/g4.jpg.webp', alt: 'Artwork created at the Katy art studio' },
+const STUDIO_STRIP = [
+  { src: '/images/Slideshow/1.webp', alt: 'Students painting together at Beyond the Canvas Art Studio' },
+  { src: '/images/Slideshow/2.1.webp', alt: 'Watercolor painting in progress at the Katy studio' },
+  { src: '/images/Slideshow/2.2.webp', alt: 'Abstract artwork by a Beyond the Canvas student' },
+  { src: '/images/Slideshow/2.3.webp', alt: 'Charcoal drawing practice in class' },
+  { src: '/images/Slideshow/2.4.webp', alt: 'Students working on art projects at the studio' },
+  { src: '/images/Slideshow/3.1.1.webp', alt: 'Foundational art techniques being taught in class' },
+  { src: '/images/Slideshow/4.1.webp', alt: 'Art class in Katy at Beyond the Canvas' },
+  { src: '/images/Slideshow/4.2.1.webp', alt: 'Fun art activities for all age groups' },
+  { src: '/images/Slideshow/4.3.webp', alt: 'Resin art made at the studio' },
+  { src: '/images/Slideshow/5.1.webp', alt: 'Crafts project at Beyond the Canvas' },
+  { src: '/images/gallery/new2.webp', alt: 'Painting by a Beyond the Canvas student' },
+  { src: '/images/gallery/new3.webp', alt: 'Student artwork from the studio gallery' },
 ]
 
 const faqSchema = {
@@ -64,7 +89,7 @@ export default function HomePage() {
               as="h1"
               onMount
               delay={0.15}
-              className="font-serif text-[2.9rem] leading-[1.05] sm:text-6xl xl:text-[4.6rem] font-semibold mt-6"
+              className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-6"
             >
               Art Classes in Katy, TX at Beyond the Canvas
             </SplitTextReveal>
@@ -84,10 +109,10 @@ export default function HomePage() {
                   View the Gallery
                 </Link>
               </div>
-              <p className="flex items-center gap-2.5 mt-8 text-cream/60">
+              <p className="flex items-center gap-2.5 mt-8 text-cream/50">
                 <Icon name="lucide:map-pin" size={18} className="text-terra shrink-0" />
                 {STUDIO.addressShort}
-                <span className="text-cream/30">·</span>
+                <span className="text-cream/50">·</span>
                 <a href={STUDIO.phoneHref} className="hover:text-cream transition-colors">
                   {STUDIO.phoneDisplay}
                 </a>
@@ -108,9 +133,23 @@ export default function HomePage() {
                 />
               </div>
             </div>
-            <div className="absolute -bottom-7 left-5 sm:left-8 bg-terra text-white rounded-2xl px-6 py-4 shadow-2xl">
+            {/* Second framed photo, layered over the main frame */}
+            <div className="absolute bottom-5 right-5 sm:bottom-7 sm:right-7 w-32 sm:w-44 rotate-3 hover:rotate-0 transition-transform duration-700 z-10 hidden sm:block">
+              <div className="bg-white p-2 rounded-2xl shadow-frame">
+                <div className="relative aspect-[5/4] overflow-hidden rounded-lg">
+                  <Image
+                    src="/images/Slideshow/4.1.2.webp"
+                    alt="Farnaz Amin teaching a student at Beyond the Canvas"
+                    fill
+                    sizes="176px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="absolute -bottom-7 left-5 sm:left-8 bg-terra-dark text-white rounded-2xl px-6 py-4 shadow-frame">
               <p className="font-serif text-2xl font-semibold leading-none">25+ years</p>
-              <p className="text-white/85 mt-1">of teaching experience</p>
+              <p className="text-white/80 mt-1">of teaching experience</p>
             </div>
             {/* Rotating badge */}
             <div className="absolute -top-9 right-4 sm:right-8 w-24 h-24 sm:w-28 sm:h-28 hidden sm:flex items-center justify-center">
@@ -154,15 +193,15 @@ export default function HomePage() {
                 />
               </div>
             </div>
-            <div className="absolute -bottom-6 right-6 bg-charcoal text-cream rounded-2xl px-6 py-4 shadow-xl max-w-[16rem]">
-              <p className="font-serif italic text-lg leading-snug">
+            <div className="absolute -bottom-6 right-6 bg-charcoal text-cream rounded-2xl px-6 py-4 shadow-lift max-w-[16rem]">
+              <p className="font-serif text-lg leading-snug">
                 “Every student is supported at their own pace.”
               </p>
             </div>
           </ScrollReveal>
           <div className="order-1 lg:order-2">
             <ScrollReveal>
-              <p className="eyebrow text-terra">Welcome to the Studio</p>
+              <p className="eyebrow text-terra-dark">Welcome to the Studio</p>
               <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
                 An Art Studio for Kids, Teens, and Adults
               </h2>
@@ -187,7 +226,7 @@ export default function HomePage() {
                   'All materials can be provided',
                   'Flexible scheduling, Monday through Saturday',
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-lg text-charcoal/80">
+                  <li key={item} className="flex items-start gap-3 text-lg text-charcoal">
                     <span className="w-6 h-6 rounded-full bg-terra/12 text-terra flex items-center justify-center shrink-0 mt-0.5">
                       <Icon name="lucide:check" size={15} />
                     </span>
@@ -207,11 +246,11 @@ export default function HomePage() {
       <section className="section-pad bg-paper">
         <div className="wrap">
           <ScrollReveal className="max-w-2xl">
-            <p className="eyebrow text-terra">Classes & Workshops</p>
+            <p className="eyebrow text-terra-dark">Classes & Workshops</p>
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
               Painting Lessons in Katy, TX with Real Technique
             </h2>
-            <p className="text-charcoal/65 text-lg leading-relaxed mt-5">
+            <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
               Develop strong foundations in line, proportion, shading, layering, and color
               control, with clear guidance and meaningful practice in every session.
             </p>
@@ -240,7 +279,7 @@ export default function HomePage() {
               <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
                 Private Art Events in Katy, TX
               </h2>
-              <p className="text-cream/65 text-lg leading-relaxed mt-5">
+              <p className="text-cream/70 text-lg leading-relaxed mt-5">
                 Host your next event at our art studio. We accommodate up to 25 guests for
                 any occasion, including corporate parties, birthdays, girls&apos; nights
                 out, or casual group gatherings.
@@ -253,7 +292,7 @@ export default function HomePage() {
                   'Choose your own project — resin, painting, or a custom activity',
                   'Option to bring your own refreshments; snacks provided',
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-cream/80">
+                  <li key={item} className="flex items-start gap-3 text-cream/70">
                     <span className="w-6 h-6 rounded-full bg-gold/15 text-gold flex items-center justify-center shrink-0 mt-0.5">
                       <Icon name="lucide:check" size={15} />
                     </span>
@@ -275,12 +314,12 @@ export default function HomePage() {
                         alt={`${program.title} at Beyond the Canvas in Katy, TX`}
                         fill
                         sizes="(max-width: 640px) 100vw, 33vw"
-                        className="object-cover transition-opacity duration-700"
+                        className="object-cover"
                       />
                     </div>
                     <div className="p-5 flex flex-col flex-1">
                       <p className="font-serif text-xl font-semibold">{program.title}</p>
-                      <p className="text-cream/55 mt-2 leading-relaxed flex-1">
+                      <p className="text-cream/50 mt-2 leading-relaxed flex-1">
                         {program.cardDescription}
                       </p>
                       <span className="inline-flex items-center gap-1.5 text-gold font-semibold mt-4">
@@ -301,7 +340,7 @@ export default function HomePage() {
         <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div>
             <ScrollReveal>
-              <p className="eyebrow text-terra">Your Instructor</p>
+              <p className="eyebrow text-terra-dark">Your Instructor</p>
               <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
                 Learn from Farnaz Amin, Head Art Instructor
               </h2>
@@ -339,11 +378,11 @@ export default function HomePage() {
       </section>
 
       {/* ================= GALLERY STRIP ================= */}
-      <section className="section-pad bg-paper pt-0 -mt-2">
+      <section className="section-pad bg-paper">
         <div className="wrap">
           <ScrollReveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="eyebrow text-terra">From the Studio</p>
+              <p className="eyebrow text-terra-dark">From the Studio</p>
               <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
                 Gallery of Studio Artwork
               </h2>
@@ -352,25 +391,10 @@ export default function HomePage() {
               Explore the Gallery
             </Link>
           </ScrollReveal>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-            {GALLERY_PREVIEW.map((img, i) => (
-              <ScrollReveal key={img.src} delay={i * 0.08}>
-                <Link
-                  href="/gallery"
-                  className="group relative block aspect-[4/5] rounded-2xl overflow-hidden"
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-opacity duration-700"
-                  />
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
         </div>
+        <ScrollReveal className="mt-10">
+          <Marquee images={STUDIO_STRIP} />
+        </ScrollReveal>
       </section>
 
       {/* ================= TESTIMONIALS ================= */}
@@ -392,11 +416,11 @@ export default function HomePage() {
       <section className="section-pad bg-cream">
         <div className="wrap grid grid-cols-1 lg:grid-cols-[1fr_1.7fr] gap-12">
           <ScrollReveal>
-            <p className="eyebrow text-terra">Quick Answers</p>
+            <p className="eyebrow text-terra-dark">Quick Answers</p>
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
               Best Art Classes in Katy, TX
             </h2>
-            <p className="text-charcoal/65 text-lg leading-relaxed mt-5">
+            <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
               Direct answers for local families and adults searching for painting lessons
               and art classes in Katy.
             </p>
@@ -416,7 +440,7 @@ export default function HomePage() {
         <div className="wrap px-6 py-16 sm:py-20 text-center">
           <ScrollReveal>
             <h2 className="font-serif text-4xl sm:text-5xl font-semibold">Start Your Journey</h2>
-            <p className="text-white/85 text-lg leading-relaxed mt-4 max-w-xl mx-auto">
+            <p className="text-white/80 text-lg leading-relaxed mt-4 max-w-xl mx-auto">
               Classes run Monday through Saturday, and popular sessions fill quickly. Book
               in advance to save your spot.
             </p>
