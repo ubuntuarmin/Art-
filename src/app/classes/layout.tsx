@@ -1,21 +1,21 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Art Classes in Katy, TX | Beyond the Canvas Art Studio',
+  title: 'Painting Lessons in Katy, TX | Beyond the Canvas',
   description:
-    'Explore art classes in Katy, TX at Beyond the Canvas Art Studio. Compare programs, then visit detailed class pages with curriculum highlights and booking options.',
+    'Book oil painting, sketching, watercolor, acrylic, resin, and summer camp classes in Katy, TX with expert instruction and flexible scheduling.',
   alternates: {
     canonical: '/classes',
   },
   openGraph: {
     url: '/classes',
     type: 'website',
-    title: 'Art Classes in Katy, TX | Beyond the Canvas Art Studio',
+    title: 'Painting Lessons in Katy, TX | Beyond the Canvas',
     description:
-      'Browse painting, drawing, mandala, resin, private lessons, and kids art programs in Katy, Texas.',
+      'Book oil painting, sketching, watercolor, acrylic, resin, and summer camp classes in Katy, TX with expert instruction and flexible scheduling.',
   },
 }
 
-export default function ClassesLayout({ children }: { children: React.ReactNode }) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children
 }

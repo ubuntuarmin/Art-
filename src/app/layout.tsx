@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Playfair_Display } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
-import CustomCursor from '@/components/CustomCursor'
 import {
   DEFAULT_DESCRIPTION,
   SITE_NAME,
@@ -11,6 +11,7 @@ import {
   SOCIAL_IMAGE_PATH,
   absoluteUrl,
 } from '@/lib/seo'
+import { STUDIO } from '@/lib/site'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -27,8 +28,8 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | Farnaz Amin`,
-    template: `%s | ${SITE_NAME}`,
+    default: 'Art Classes in Katy, TX | Beyond the Canvas',
+    template: '%s',
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -36,13 +37,18 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   keywords: [
-    'art studio', 'oil painting', 'watercolor', 'resin art', 'Farnaz Amin',
-    'art classes Los Angeles', 'painting classes', 'art workshops',
+    'art classes Katy TX',
+    'painting lessons Katy',
+    'oil painting classes',
+    'watercolor classes',
+    'resin art classes',
+    'summer art camp Katy',
+    'Farnaz Amin',
+    'Beyond the Canvas Art Studio',
   ],
   robots: {
     index: true,
     follow: true,
-    nocache: false,
     googleBot: {
       index: true,
       follow: true,
@@ -58,7 +64,7 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.webmanifest',
   openGraph: {
-    title: `${SITE_NAME} | Farnaz Amin`,
+    title: 'Art Classes in Katy, TX | Beyond the Canvas',
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -69,13 +75,13 @@ export const metadata: Metadata = {
         url: SOCIAL_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} logo`,
+        alt: 'Artwork from Beyond the Canvas Art Studio in Katy, TX',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_NAME} | Farnaz Amin`,
+    title: 'Art Classes in Katy, TX | Beyond the Canvas',
     description: DEFAULT_DESCRIPTION,
     images: [SOCIAL_IMAGE_PATH],
   },
@@ -87,69 +93,70 @@ export const viewport: Viewport = {
   themeColor: '#1C1C1C',
 }
 
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE_NAME,
-  url: SITE_URL,
-  inLanguage: 'en-US',
-}
-
+/* Real studio data from the live site (the previous draft shipped a
+   fabricated Los Angeles address and phone number in this schema). */
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': ['ArtGallery', 'LocalBusiness'],
   name: SITE_NAME,
   url: SITE_URL,
   image: absoluteUrl(SOCIAL_IMAGE_PATH),
-  telephone: '+1-310-123-4567',
-  email: 'hello@beyondthecanvas.art',
+  telephone: '+1-832-287-4323',
+  email: STUDIO.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '1234 Artisan Blvd, Suite 200',
-    addressLocality: 'Los Angeles',
-    addressRegion: 'CA',
-    postalCode: '90028',
+    streetAddress: '25031 Westheimer Pkwy Ste 920',
+    addressLocality: 'Katy',
+    addressRegion: 'TX',
+    postalCode: '77494',
     addressCountry: 'US',
   },
-  areaServed: {
-    '@type': 'City',
-    name: 'Los Angeles',
-  },
-  sameAs: ['https://instagram.com', 'https://facebook.com'],
+  areaServed: { '@type': 'City', name: 'Katy' },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '10:00',
+      closes: '14:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '16:00',
+      closes: '20:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: 'Saturday',
+      opens: '10:00',
+      closes: '16:00',
+    },
+  ],
+  sameAs: STUDIO.socials.map((s) => s.href),
 }
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+const GA_MEASUREMENT_ID = 'G-CXKT6454VW'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        {GA_MEASUREMENT_ID ? (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('js', new Date());
-                  gtag('config', '${GA_MEASUREMENT_ID}');
-                `,
-              }}
-            />
-          </>
-        ) : null}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      <body className={`${inter.variable} ${playfair.variable} antialiased`}>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
         />
+        <Script id="ga-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
-      </head>
-      <body className={`${inter.variable} ${playfair.variable} antialiased`}>
-        <CustomCursor />
         <Nav />
         <main>{children}</main>
         <Footer />

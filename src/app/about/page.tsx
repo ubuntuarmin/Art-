@@ -1,197 +1,306 @@
-'use client'
-import { useRef } from 'react'
 import Link from 'next/link'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Image from 'next/image'
+import { Chip } from '@heroui/react'
 import ScrollReveal from '@/components/ScrollReveal'
+import SplitTextReveal from '@/components/SplitTextReveal'
+import Icon from '@/components/Icon'
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
-
-const TIMELINE = [
-  { year: '1975', event: 'Born in Los Angeles, California to an Iranian family with deep artistic roots.' },
-  { year: '1987', event: 'Began formal art training at age 12, studying classical drawing and painting.' },
-  { year: '1993', event: 'Graduated from the Los Angeles Art Institute with honors in Fine Art.' },
-  { year: '1995', event: 'Traveled to Europe and the Middle East to study art traditions from multiple cultures.' },
-  { year: '1998', event: 'First solo exhibition in Los Angeles, showcasing a series of oil paintings.' },
-  { year: '1999', event: 'Founded Beyond the Canvas Art Studio, beginning 25+ years of teaching.' },
-  { year: '2003', event: 'International exhibition in Paris; received the Emerging Artist Award.' },
-  { year: '2008', event: 'Expanded studio program to include resin art and mixed media workshops.' },
-  { year: '2012', event: 'Featured in Art & Culture magazine as one of LA\'s most influential art educators.' },
-  { year: '2018', event: 'Launched online classes and summer art camp programs for children.' },
-  { year: '2023', event: 'Celebrated 25 years of Beyond the Canvas with a landmark retrospective exhibition.' },
-  { year: 'Today', event: 'Continues to inspire students of all ages, exhibiting internationally and teaching at the studio.' },
+const VALUES = [
+  {
+    icon: 'lucide:sprout',
+    title: 'Inclusive by Design',
+    text: 'We welcome everyone — first-timers, seasoned artists, children, seniors. No background, no prior experience, and no "talent" required to walk through our door.',
+  },
+  {
+    icon: 'lucide:target',
+    title: 'Skill-First Teaching',
+    text: "We believe in building real technical foundations. Farnaz doesn't just inspire — she teaches you to draw, see, and make with growing competence and confidence.",
+  },
+  {
+    icon: 'lucide:heart-handshake',
+    title: 'Community Over Competition',
+    text: "Art is not a competition. We've built a culture of encouragement, peer learning, and genuine celebration of every student's progress.",
+  },
+  {
+    icon: 'lucide:globe',
+    title: 'Cultural Depth',
+    text: 'Drawing from her rich cultural background spanning Los Angeles and Iran, Farnaz brings unique perspective and depth to every lesson and artwork.',
+  },
+  {
+    icon: 'lucide:search',
+    title: 'Curiosity Over Comfort',
+    text: 'We challenge students to push beyond the familiar. Great creative growth lives just outside the edge of what feels safe — we help you find that edge.',
+  },
+  {
+    icon: 'lucide:smile',
+    title: 'Joy in the Process',
+    text: 'Results matter — but so does the experience of making. Our studio is a place where the act of creating is joyful in itself, not just a means to an end.',
+  },
 ]
 
-const AWARDS = [
-  { year: '2003', title: 'Emerging Artist Award', org: 'Paris International Art Fair' },
-  { year: '2008', title: 'Excellence in Art Education', org: 'California Arts Council' },
-  { year: '2013', title: 'Cultural Ambassador Award', org: 'Iranian-American Arts Council' },
-  { year: '2018', title: 'Master Teacher Recognition', org: 'LA Art Teachers Association' },
-  { year: '2022', title: 'Lifetime Achievement in Arts', org: 'Beyond Borders Art Festival' },
+const JOURNEY = [
+  {
+    title: 'The Beginning',
+    text: 'Born in Los Angeles to a Persian family, Farnaz has been immersed in art since childhood, surrounded by culture, creativity, and a deep appreciation for beauty.',
+  },
+  {
+    title: 'International Training',
+    text: 'Trained in multiple countries and a graduate of art school, she developed a technique that spans oil painting, drawing, resin art, crafts, and fine art.',
+  },
+  {
+    title: 'Recognition',
+    text: 'Her work has been exhibited internationally and has won several prestigious awards, each medium a new language to express the world around her.',
+  },
+  {
+    title: '25+ Years of Teaching',
+    text: 'With over 25 years of teaching experience, Farnaz brings passion, creativity, and cultural depth to every class and canvas.',
+  },
+  {
+    title: 'Beyond the Canvas',
+    text: 'She founded Beyond the Canvas Art Studio & Gallery to share her love of art with all ages, creating a space where anyone can explore, grow, and find their own creative voice.',
+  },
+  {
+    title: 'A Living Art Community',
+    text: 'Today, Beyond the Canvas offers oil painting, drawing, crafts, resin art, and fine art classes, art camps, private events, and unforgettable birthday parties.',
+  },
+]
+
+const STUDIO_FEATURES = [
+  'Inspiring gallery and studio space for all ages',
+  'Oil painting, drawing, watercolor, acrylic classes',
+  'Resin art and crafts workshops',
+  'Hands-on art camps for kids and adults',
+  'Private events, birthday parties, team-building',
+  'Welcoming atmosphere — all levels and ages',
 ]
 
 export default function AboutPage() {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  useGSAP(() => {
-    gsap.from('.timeline-item', {
-      x: -60, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power2.out',
-      scrollTrigger: { trigger: '.timeline-section', start: 'top 80%' },
-    })
-    gsap.from('.award-card', {
-      y: 40, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out',
-      scrollTrigger: { trigger: '.awards-section', start: 'top 80%' },
-    })
-  }, { scope: containerRef })
-
   return (
-    <div ref={containerRef} className="min-h-screen bg-[#FAF7F2]">
-      {/* Hero */}
-      <section className="relative bg-[#1C1C1C] pt-32 pb-20 px-6 overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0"
-             style={{ background: 'radial-gradient(ellipse 60% 50% at 40% 60%,rgba(196,98,45,0.15) 0%,transparent 70%)' }} />
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <>
+      {/* ================= HERO ================= */}
+      <section className="relative bg-charcoal text-cream overflow-hidden">
+        <div className="wrap px-6 pt-36 pb-16 sm:pt-44 lg:pt-48 lg:pb-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div>
-            <p className="text-[#D4A843] uppercase tracking-[0.3em] text-xs font-semibold mb-3">The Artist</p>
-            <h1 className="font-serif text-5xl md:text-6xl font-bold text-[#FAF7F2] mb-6 leading-tight">
+            <ScrollReveal direction="none">
+              <p className="eyebrow text-gold">Biography</p>
+            </ScrollReveal>
+            <SplitTextReveal
+              as="h1"
+              onMount
+              delay={0.1}
+              className="font-serif text-6xl sm:text-7xl font-semibold leading-[1.02] mt-6"
+            >
               Farnaz Amin
-            </h1>
-            <p className="text-[#FAF7F2]/65 text-lg leading-relaxed mb-6">
-              Iranian-American artist, educator, and founder of Beyond the Canvas Art Studio. With over
-              25 years of teaching experience and an international exhibition record, Farnaz brings
-              cultural richness and technical mastery to every brushstroke.
-            </p>
-            <blockquote className="border-l-2 border-[#D4A843] pl-5 mb-8">
-              <p className="font-serif text-xl italic text-[#FAF7F2]/85">
-                &ldquo;Art is the universal language that bridges cultures and connects souls.&rdquo;
-              </p>
-            </blockquote>
-            <Link href="/classes" className="btn-terra">Study with Farnaz</Link>
-          </div>
-
-          <div className="relative mx-auto max-w-md w-full">
-            {/* 📷 PHOTO PLACEHOLDER — Replace with Farnaz's professional portrait photo. */}
-            <div className="absolute inset-0 border-2 border-[#D4A843]/30 rounded-2xl transform translate-x-5 translate-y-5" />
-            <div data-art-type="about-portrait"
-                 className="art-canvas-portrait relative w-full aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#C4622D]/40">
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-25">
-                <span className="text-5xl">👩‍🎨</span>
-                <p className="text-[#FAF7F2] text-xs tracking-widest uppercase">Farnaz Amin</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Biography */}
-      <section className="section-pad bg-[#FAF7F2]">
-        <div className="mx-auto max-w-3xl">
-          <ScrollReveal>
-            <p className="text-[#C4622D] uppercase tracking-[0.25em] text-xs font-semibold mb-3 text-center">Biography</p>
-            <h2 className="font-serif text-4xl font-bold text-[#1C1C1C] text-center mb-10">A Life Devoted to Art</h2>
-          </ScrollReveal>
-          <div className="prose prose-lg max-w-none text-[#1C1C1C]/70 space-y-5">
-            <ScrollReveal delay={0.1}>
-              <p className="leading-relaxed">
-                Farnaz Amin was born in Los Angeles, California to Iranian parents who carried with them a profound
-                love for art, literature, and culture. From the earliest age, she was surrounded by the visual richness
-                of Persian miniature paintings, calligraphy, and the vibrant colors of traditional Iranian textiles.
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={0.2}>
-              <p className="leading-relaxed">
-                At twelve, she began formal training in classical drawing and painting — immersing herself in the
-                techniques of the Old Masters while also exploring the modernist movements that would come to define
-                her mature style. She graduated from the Los Angeles Art Institute with honors, before embarking on
-                an extended period of study and travel across Europe and the Middle East.
-              </p>
-            </ScrollReveal>
+            </SplitTextReveal>
             <ScrollReveal delay={0.3}>
-              <p className="leading-relaxed">
-                In 1998, she held her first solo exhibition in Los Angeles to critical acclaim. Energized by the
-                response of the public and by a deep desire to share her knowledge, she founded Beyond the Canvas
-                Art Studio in 1999 — a space that would grow over the next 25 years into one of LA&apos;s most beloved
-                creative communities.
+              <p className="text-gold font-serif italic text-2xl mt-4">
+                Founder &amp; Studio Director
               </p>
-            </ScrollReveal>
-            <ScrollReveal delay={0.4}>
-              <p className="leading-relaxed">
-                Today, Farnaz continues to exhibit internationally, create new works, and — above all — teach. Her
-                students range from young children discovering art for the first time to seasoned adult artists
-                refining their craft. For Farnaz, there is no greater joy than watching a student fall in love with
-                the creative process.
+              <p className="text-cream/70 text-lg sm:text-xl leading-relaxed mt-6">
+                Born in Los Angeles to a Persian family, Farnaz Amin has been immersed in
+                art since childhood. Trained in multiple countries and a graduate of art
+                school, she has exhibited her work internationally and won several awards.
+                For her, art isn&apos;t just a skill — it&apos;s a way of life.
               </p>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section className="timeline-section section-pad bg-[#1C1C1C]">
-        <div className="mx-auto max-w-4xl">
-          <ScrollReveal className="text-center mb-14">
-            <p className="text-[#D4A843] uppercase tracking-[0.25em] text-xs font-semibold mb-3">Career Journey</p>
-            <h2 className="font-serif text-4xl font-bold text-[#FAF7F2]">A Life in Art</h2>
-          </ScrollReveal>
-
-          <div className="relative">
-            {/* Vertical line */}
-            <div className="absolute left-[28px] md:left-1/2 top-0 bottom-0 w-px bg-[#D4A843]/20 md:-translate-x-px" />
-
-            <div className="space-y-8">
-              {TIMELINE.map(({ year, event }, i) => (
-                <div key={year} className={`timeline-item relative flex gap-6 md:gap-0 ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-                  {/* Content */}
-                  <div className={`md:w-[calc(50%-2rem)] ${i % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12'} ml-14 md:ml-0`}>
-                    <div className="bg-white/5 border border-white/10 rounded-xl p-5 hover:border-[#D4A843]/30 transition-colors">
-                      <span className="text-[#D4A843] font-bold font-serif text-sm">{year}</span>
-                      <p className="text-[#FAF7F2]/70 text-sm leading-relaxed mt-1">{event}</p>
-                    </div>
-                  </div>
-                  {/* Dot */}
-                  <div className="absolute left-5 md:left-1/2 md:-translate-x-1/2 top-5 w-4 h-4 rounded-full bg-[#C4622D] border-2 border-[#D4A843] shadow-lg shadow-[#C4622D]/30" />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Awards */}
-      <section className="awards-section section-pad bg-[#FAF7F2]">
-        <div className="mx-auto max-w-5xl">
-          <ScrollReveal className="text-center mb-12">
-            <p className="text-[#C4622D] uppercase tracking-[0.25em] text-xs font-semibold mb-3">Recognition</p>
-            <h2 className="font-serif text-4xl font-bold text-[#1C1C1C]">Awards &amp; Honors</h2>
-          </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {AWARDS.map(({ year, title, org }) => (
-              <div key={title} className="award-card bg-[#1C1C1C] rounded-2xl p-6 border border-white/5">
-                <span className="text-[#D4A843] font-serif font-bold text-3xl block mb-3">{year}</span>
-                <h3 className="text-[#FAF7F2] font-semibold mb-1">{title}</h3>
-                <p className="text-[#FAF7F2]/45 text-sm">{org}</p>
+              <div className="flex flex-wrap gap-2.5 mt-8">
+                {['25+ Years Teaching', "Int'l Exhibitions", 'All Ages Welcome', 'Award Winning Artist'].map(
+                  (chip) => (
+                    <Chip key={chip} className="bg-white/8 text-cream border border-white/15" size="lg">
+                      <Chip.Label className="font-medium">{chip}</Chip.Label>
+                    </Chip>
+                  ),
+                )}
               </div>
+            </ScrollReveal>
+          </div>
+          <ScrollReveal direction="right" delay={0.2}>
+            <div className="frame-mat rotate-1 max-w-md mx-auto lg:ml-auto">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
+                <Image
+                  src="/art/bio/main_farnaz.webp"
+                  alt="Farnaz Amin, founder of Beyond the Canvas Art Studio"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================= STORY ================= */}
+      <section className="section-pad bg-cream">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <ScrollReveal direction="left">
+            <div className="frame-mat -rotate-1">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
+                <Image
+                  src="/art/bio/2_farnaz.webp"
+                  alt="Inside Beyond the Canvas studio in Katy, TX"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </ScrollReveal>
+          <div>
+            <ScrollReveal>
+              <p className="eyebrow text-terra">Her Story</p>
+              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+                From Los Angeles to the World
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1}>
+              <div className="space-y-5 text-charcoal/70 text-lg leading-relaxed mt-6">
+                <p>
+                  Surrounded by culture, creativity, and a deep appreciation for beauty,
+                  she found her calling early and never looked back.
+                </p>
+                <p>
+                  Trained in multiple countries and a graduate of art school, Farnaz has
+                  exhibited her work internationally and won several prestigious awards.
+                  Her work spans oil painting, drawing, resin art, crafts, and fine art —
+                  each medium a new language to express the world around her.
+                </p>
+                <p>
+                  With over 25 years of teaching experience, Farnaz brings passion,
+                  creativity, and cultural depth to every class and canvas. She founded
+                  Beyond the Canvas Art Studio &amp; Gallery to share her love of art with
+                  all ages, creating a space where anyone can explore, grow, and find
+                  their own creative voice.
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+
+        {/* Journey (undated, as on the legacy site) */}
+        <div className="wrap mt-20">
+          <ScrollReveal>
+            <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-center">
+              The Journey
+            </h3>
+          </ScrollReveal>
+          <div className="relative mt-12 max-w-3xl mx-auto">
+            <div className="absolute left-[1.35rem] sm:left-1/2 top-0 bottom-0 w-px bg-terra/25" aria-hidden="true" />
+            {JOURNEY.map((step, i) => (
+              <ScrollReveal key={step.title} delay={0.05}>
+                <div
+                  className={`relative flex gap-6 sm:gap-0 mb-10 ${
+                    i % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'
+                  }`}
+                >
+                  <span className="relative z-10 w-11 h-11 rounded-full bg-terra text-white font-serif font-semibold flex items-center justify-center shrink-0 sm:absolute sm:left-1/2 sm:-translate-x-1/2">
+                    {i + 1}
+                  </span>
+                  <div
+                    className={`sm:w-[calc(50%-3rem)] ${
+                      i % 2 === 0 ? 'sm:mr-auto sm:text-right' : 'sm:ml-auto'
+                    }`}
+                  >
+                    <h4 className="font-serif text-2xl font-semibold">{step.title}</h4>
+                    <p className="text-charcoal/65 leading-relaxed mt-2">{step.text}</p>
+                  </div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-pad bg-[#1C1C1C] text-center">
-        <ScrollReveal>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#FAF7F2] mb-5">
-            Learn from a Master Artist
-          </h2>
-          <p className="text-[#FAF7F2]/55 max-w-md mx-auto mb-8">
-            Join one of Farnaz&apos;s classes or workshops and experience her unique teaching approach firsthand.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/classes" className="btn-terra">View Classes</Link>
-            <Link href="/contact" className="btn-outline-gold">Get in Touch</Link>
+      {/* ================= VALUES ================= */}
+      <section className="section-pad bg-charcoal text-cream">
+        <div className="wrap">
+          <ScrollReveal className="text-center max-w-2xl mx-auto">
+            <p className="eyebrow text-gold justify-center">What We Stand For</p>
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+              Our Values
+            </h2>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+            {VALUES.map((value, i) => (
+              <ScrollReveal key={value.title} delay={(i % 3) * 0.09} className="h-full">
+                <div className="h-full rounded-2xl bg-white/5 border border-white/10 p-7 hover:border-gold/35 transition-colors">
+                  <span className="w-12 h-12 rounded-full bg-terra/20 text-terra flex items-center justify-center">
+                    <Icon name={value.icon} size={22} className="text-gold" />
+                  </span>
+                  <h3 className="font-serif text-2xl font-semibold mt-5">{value.title}</h3>
+                  <p className="text-cream/60 leading-relaxed mt-3">{value.text}</p>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
-        </ScrollReveal>
+        </div>
       </section>
-    </div>
+
+      {/* ================= DESIGNED TO INSPIRE ================= */}
+      <section className="section-pad bg-cream">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <ScrollReveal>
+              <p className="eyebrow text-terra">The Studio</p>
+              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+                Designed to Inspire
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1}>
+              <p className="text-charcoal/70 text-lg leading-relaxed mt-6">
+                Beyond the Canvas Art Studio &amp; Gallery was designed as a creative
+                sanctuary. Every detail, from the lighting to the layout, is crafted to
+                put you in a creative mindset the moment you walk in.
+              </p>
+              <p className="text-charcoal/70 text-lg leading-relaxed mt-4">
+                We offer oil painting and drawing, crafts, resin art, and fine art classes,
+                hands-on art camps, and a beautiful gallery space for private events,
+                parties, and creative gatherings. Everything you need is here; you only
+                need to bring yourself.
+              </p>
+            </ScrollReveal>
+          </div>
+          <ScrollReveal delay={0.15}>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {STUDIO_FEATURES.map((feature) => (
+                <li
+                  key={feature}
+                  className="flex items-start gap-3 bg-white rounded-2xl px-5 py-4 shadow-[0_16px_35px_-25px_rgba(28,28,28,0.4)] text-charcoal/80"
+                >
+                  <span className="w-6 h-6 rounded-full bg-terra/12 text-terra flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon name="lucide:check" size={15} />
+                  </span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ================= COMMUNITY CTA ================= */}
+      <section className="section-pad bg-paper text-center !py-16">
+        <div className="wrap max-w-3xl">
+          <ScrollReveal>
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
+              More Than a Studio. A Community.
+            </h2>
+            <p className="text-charcoal/65 text-lg leading-relaxed mt-5">
+              Beyond the Canvas is home to a vibrant creative community: students who
+              become friends, who inspire each other, who share their artistic journeys.
+              Come for the classes; stay for the people.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 mt-9">
+              <Link href="/contact" className="btn-terra">
+                Get in Touch
+              </Link>
+              <Link href="/classes" className="btn-outline-dark">
+                Browse Classes
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+    </>
   )
 }

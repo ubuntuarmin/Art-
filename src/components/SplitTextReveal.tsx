@@ -1,115 +1,68 @@
 'use client'
-import { useRef, useEffect } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { motion, useReducedMotion } from 'framer-motion'
 
 interface SplitTextRevealProps {
   children: string
-  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'span'
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span'
   className?: string
-  /** Stagger delay between each word in seconds */
-  stagger?: number
-  /** Total animation duration per word */
-  duration?: number
-  /** Delay before the entire animation starts */
   delay?: number
-  /** Trigger on scroll (true) or on mount (false) */
-  scrollTrigger?: boolean
-  /** ScrollTrigger start position */
-  triggerStart?: string
+  stagger?: number
+  /** Animate on mount (hero) instead of when scrolled into view */
+  onMount?: boolean
 }
 
+/**
+ * React Bits-style split-text reveal: words rise in with a stagger.
+ * Built on framer-motion; words stay visible with reduced motion.
+ */
 export default function SplitTextReveal({
   children,
-  as: Tag = 'h2',
+  as = 'h2',
   className = '',
-  stagger = 0.06,
-  duration = 1.0,
   delay = 0,
-  scrollTrigger = true,
-  triggerStart = 'top 80%',
+  stagger = 0.07,
+  onMount = false,
 }: SplitTextRevealProps) {
-  const containerRef = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const words = children.split(/\s+/).filter(Boolean)
 
-  useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
+  const MotionTag = motion[as] as typeof motion.h2
 
-    // Respect prefers-reduced-motion
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) {
-      // Just show immediately
-      el.querySelectorAll<HTMLElement>('.split-word').forEach(w => {
-        w.style.transform = 'none'
-        w.style.opacity = '1'
-      })
-      return
-    }
-
-    const words = el.querySelectorAll<HTMLElement>('.split-word')
-
-    // Set initial state
-    gsap.set(words, {
-      y: 40,
-      opacity: 0,
-      rotateX: 8,
-      willChange: 'transform, opacity',
-    })
-
-    const animConfig: gsap.TweenVars = {
-      y: 0,
-      opacity: 1,
-      rotateX: 0,
-      duration,
-      stagger,
-      delay,
-      ease: 'power4.out',
-    }
-
-    if (scrollTrigger) {
-      animConfig.scrollTrigger = {
-        trigger: el,
-        start: triggerStart,
-        once: true,
-      }
-    }
-
-    const tween = gsap.to(words, animConfig)
-
-    return () => {
-      tween.kill()
-    }
-  }, [children, stagger, duration, delay, scrollTrigger, triggerStart])
-
-  // Split text into words, preserving spaces. Filter out empty results.
-  const words = children.split(/(\s+)/).filter(Boolean)
+  if (reduce) {
+    const Tag = as
+    return <Tag className={className}>{children}</Tag>
+  }
 
   return (
-    <Tag
-      ref={containerRef as React.Ref<HTMLHeadingElement>}
+    <MotionTag
       className={className}
-      style={{ perspective: 800 }}
+      initial="hidden"
+      {...(onMount
+        ? { animate: 'show' }
+        : { whileInView: 'show', viewport: { once: true, margin: '-10% 0px' } })}
+      variants={{
+        hidden: {},
+        show: { transition: { staggerChildren: stagger, delayChildren: delay } },
+      }}
+      aria-label={children}
     >
-      {words.map((word, i) =>
-        /^\s+$/.test(word) ? (
-          // Preserve whitespace
-          <span key={`space-${i}`}>{word}</span>
-        ) : (
-          <span
-            key={`word-${i}`}
-            className="split-word"
-            style={{
-              display: 'inline-block',
-              transformOrigin: 'center bottom',
-              willChange: 'transform, opacity',
+      {words.map((word, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden="true">
+          <motion.span
+            className="inline-block will-change-transform"
+            variants={{
+              hidden: { y: '110%' },
+              show: {
+                y: '0%',
+                transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+              },
             }}
           >
             {word}
-          </span>
-        ),
-      )}
-    </Tag>
+            {i < words.length - 1 ? '\u00A0' : ''}
+          </motion.span>
+        </span>
+      ))}
+    </MotionTag>
   )
 }

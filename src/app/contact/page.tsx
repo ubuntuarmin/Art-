@@ -1,261 +1,468 @@
 'use client'
-import { useState, useRef, Suspense } from 'react'
+import { Suspense, useState } from 'react'
+import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
+import emailjs from '@emailjs/browser'
+import { Button, Card } from '@heroui/react'
 import ScrollReveal from '@/components/ScrollReveal'
+import SplitTextReveal from '@/components/SplitTextReveal'
+import Faq from '@/components/Faq'
+import Icon from '@/components/Icon'
+import { CONTACT_FAQS, EMAILJS, STUDIO } from '@/lib/site'
 
-interface FormData {
-  name: string
-  email: string
-  phone: string
-  subject: string
-  message: string
-}
-
-const HOURS = [
-  { day: 'Monday – Friday', hours: '10:00 AM – 7:00 PM' },
-  { day: 'Saturday',        hours: '10:00 AM – 5:00 PM' },
-  { day: 'Sunday',          hours: '11:00 AM – 4:00 PM' },
-]
-
-const SUBJECTS = [
-  'General Inquiry',
-  'Book a Class',
-  'Private Lesson',
-  'Birthday Party',
-  'Corporate Event',
-  'Commission a Painting',
+const INTERESTS = [
+  'Oil painting',
+  'Drawing',
+  'Dot mandala',
+  'Resin Art',
+  'Acrylic',
+  'Water color',
+  'Charcoal',
+  'Crafts',
+  'Private events',
   'Other',
 ]
 
+const SPECIFY_FOR = ['crafts', 'private events', 'other']
+
+const inputClass =
+  'w-full px-4 py-3.5 rounded-xl border border-charcoal/15 bg-cream text-charcoal placeholder-charcoal/35 focus:outline-none focus:border-terra focus:ring-4 focus:ring-terra/15 transition text-base'
+const labelClass = 'block text-sm font-semibold text-charcoal/70 mb-2'
+
 function ContactForm() {
   const searchParams = useSearchParams()
-  const className = searchParams.get('class') ?? ''
-  const subjectParam = searchParams.get('subject') ?? ''
+  const interestParam = searchParams.get('interest') ?? ''
+  const initialInterest = INTERESTS.includes(interestParam) ? interestParam : ''
 
-  const initialSubject = SUBJECTS.includes(subjectParam) ? subjectParam : ''
-  const initialMessage = className
-    ? `Hi, I'd like to book a spot in "${className}". Please let me know about availability and next steps.`
-    : ''
-
-  const [form, setForm] = useState<FormData>({
-    name: '', email: '', phone: '',
-    subject: initialSubject,
-    message: initialMessage,
+  const [form, setForm] = useState({
+    fname: '',
+    lname: '',
+    email: '',
+    phone: '',
+    interest: initialInterest,
+    specify: '',
+    level: '',
+    preferredDays: '',
+    message: '',
+    newsletter: false,
   })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
-  const formRef = useRef<HTMLFormElement>(null)
+  const [errorText, setErrorText] = useState('')
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
-  }
+  const showSpecify = SPECIFY_FOR.includes(form.interest.toLowerCase())
 
+  const set =
+    (key: keyof typeof form) =>
+    (
+      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+    ) => {
+      const value =
+        e.target.type === 'checkbox'
+          ? (e.target as HTMLInputElement).checked
+          : e.target.value
+      setForm((prev) => ({ ...prev, [key]: value }))
+    }
+
+  /** Sends through EmailJS with the exact template params of the legacy form. */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus('sending')
-    /* TODO: Replace this simulation with a real API call (e.g. /api/contact) that
-       validates input server-side and sends the email before going to production. */
-    await new Promise(r => setTimeout(r, 1500))
-    setStatus('sent')
-    setForm({ name: '', email: '', phone: '', subject: '', message: '' })
+    setErrorText('')
+    const templateParams = {
+      first_name: form.fname,
+      last_name: form.lname,
+      email: form.email,
+      phone: form.phone || 'None',
+      class: form.interest + (showSpecify && form.specify ? ` - ${form.specify}` : ''),
+      level: form.level,
+      days: form.preferredDays,
+      message: form.message || 'No message',
+      promo: form.newsletter ? 'Yes' : 'No',
+    }
+    try {
+      await emailjs.send(EMAILJS.serviceId, EMAILJS.templateId, templateParams, {
+        publicKey: EMAILJS.publicKey,
+      })
+      setStatus('sent')
+    } catch (err) {
+      setStatus('error')
+      setErrorText(
+        'Something went wrong sending your enquiry. Please try again, or reach us at ' +
+          STUDIO.email +
+          ' / ' +
+          STUDIO.phoneDisplay +
+          '.',
+      )
+      console.error('EmailJS send failed', err)
+    }
+  }
+
+  if (status === 'sent') {
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="text-center py-12 px-4"
+        role="status"
+      >
+        <span className="w-16 h-16 rounded-full bg-terra/12 text-terra inline-flex items-center justify-center">
+          <Icon name="lucide:party-popper" size={30} />
+        </span>
+        <h3 className="font-serif text-3xl font-semibold text-charcoal mt-6">Message Received!</h3>
+        <p className="text-charcoal/65 text-lg leading-relaxed mt-3 max-w-md mx-auto">
+          Thank you for getting in touch. We&apos;ll respond to your enquiry within one
+          business day. In the meantime, feel free to browse our full class schedule.
+        </p>
+        <Link href="/classes" className="btn-terra mt-8">
+          Browse Classes
+        </Link>
+      </motion.div>
+    )
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl shadow-black/5 p-8 md:p-10">
-      <h2 className="font-serif text-2xl font-bold text-[#1C1C1C] mb-2">Send a Message</h2>
-      {className && (
-        <p className="text-sm text-[#C4622D] font-medium mb-6">
-          📋 Booking inquiry for: <span className="font-semibold">{className}</span>
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="fname" className={labelClass}>
+            First Name *
+          </label>
+          <input
+            id="fname"
+            type="text"
+            required
+            placeholder="Your first name"
+            value={form.fname}
+            onChange={set('fname')}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="lname" className={labelClass}>
+            Last Name *
+          </label>
+          <input
+            id="lname"
+            type="text"
+            required
+            placeholder="Your last name"
+            value={form.lname}
+            onChange={set('lname')}
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="email" className={labelClass}>
+            Email Address *
+          </label>
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            value={form.email}
+            onChange={set('email')}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="phone" className={labelClass}>
+            Phone Number
+          </label>
+          <input
+            id="phone"
+            type="tel"
+            placeholder="(555) 000-0000"
+            value={form.phone}
+            onChange={set('phone')}
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="interest" className={labelClass}>
+          Which class are you interested in? *
+        </label>
+        <select
+          id="interest"
+          required
+          value={form.interest}
+          onChange={set('interest')}
+          className={`${inputClass} appearance-none`}
+        >
+          <option value="" disabled>
+            Select a class
+          </option>
+          {INTERESTS.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {showSpecify && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          transition={{ duration: 0.3 }}
+        >
+          <label htmlFor="specify" className={labelClass}>
+            Please specify *
+          </label>
+          <input
+            id="specify"
+            type="text"
+            required={showSpecify}
+            placeholder="Tell us more details..."
+            value={form.specify}
+            onChange={set('specify')}
+            className={inputClass}
+          />
+        </motion.div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="level" className={labelClass}>
+            Your Experience Level *
+          </label>
+          <input
+            id="level"
+            type="text"
+            required
+            placeholder="e.g., Complete beginner, Intermediate"
+            value={form.level}
+            onChange={set('level')}
+            className={inputClass}
+          />
+        </div>
+        <div>
+          <label htmlFor="preferredDays" className={labelClass}>
+            Your Preferred Day(s) *
+          </label>
+          <input
+            id="preferredDays"
+            type="text"
+            required
+            placeholder="e.g., Weekday mornings"
+            value={form.preferredDays}
+            onChange={set('preferredDays')}
+            className={inputClass}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="message" className={labelClass}>
+          Message
+        </label>
+        <textarea
+          id="message"
+          rows={5}
+          placeholder="Tell us a bit about what you're looking for, or ask us anything..."
+          value={form.message}
+          onChange={set('message')}
+          className={`${inputClass} resize-none`}
+        />
+      </div>
+
+      <label className="flex items-start gap-3 cursor-pointer text-charcoal/70">
+        <input
+          type="checkbox"
+          checked={form.newsletter}
+          onChange={set('newsletter')}
+          className="mt-1 w-5 h-5 rounded accent-[#C4622D]"
+        />
+        <span>
+          Yes, I&apos;d like to receive news about upcoming classes, new courses, and
+          studio events.
+        </span>
+      </label>
+
+      {status === 'error' && (
+        <p className="rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3" role="alert">
+          {errorText}
         </p>
       )}
-      {!className && <div className="mb-7" />}
 
-      {status === 'sent' ? (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-center py-10"
-        >
-          <span className="text-5xl block mb-4">🎨</span>
-          <h3 className="font-serif text-2xl font-bold text-[#1C1C1C] mb-2">Message Sent!</h3>
-          <p className="text-[#1C1C1C]/60">
-            Thank you for reaching out. Farnaz or a team member will reply within 24 hours.
-          </p>
-        </motion.div>
-      ) : (
-        <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label htmlFor="name" className="block text-xs font-semibold text-[#1C1C1C]/60 uppercase tracking-wide mb-1.5">
-                Full Name *
-              </label>
-              <input
-                id="name" name="name" type="text" required
-                value={form.name} onChange={handleChange}
-                placeholder="Your name"
-                className="w-full px-4 py-3 rounded-lg border border-[#1C1C1C]/15 bg-[#FAF7F2] text-[#1C1C1C] placeholder-[#1C1C1C]/30 focus:outline-none focus:border-[#C4622D] transition-colors text-sm"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-xs font-semibold text-[#1C1C1C]/60 uppercase tracking-wide mb-1.5">
-                Email Address *
-              </label>
-              <input
-                id="email" name="email" type="email" required
-                value={form.email} onChange={handleChange}
-                placeholder="your@email.com"
-                className="w-full px-4 py-3 rounded-lg border border-[#1C1C1C]/15 bg-[#FAF7F2] text-[#1C1C1C] placeholder-[#1C1C1C]/30 focus:outline-none focus:border-[#C4622D] transition-colors text-sm"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label htmlFor="phone" className="block text-xs font-semibold text-[#1C1C1C]/60 uppercase tracking-wide mb-1.5">
-                Phone (optional)
-              </label>
-              <input
-                id="phone" name="phone" type="tel"
-                value={form.phone} onChange={handleChange}
-                placeholder="(310) 000-0000"
-                className="w-full px-4 py-3 rounded-lg border border-[#1C1C1C]/15 bg-[#FAF7F2] text-[#1C1C1C] placeholder-[#1C1C1C]/30 focus:outline-none focus:border-[#C4622D] transition-colors text-sm"
-              />
-            </div>
-            <div>
-              <label htmlFor="subject" className="block text-xs font-semibold text-[#1C1C1C]/60 uppercase tracking-wide mb-1.5">
-                Subject *
-              </label>
-              <select
-                id="subject" name="subject" required
-                value={form.subject} onChange={handleChange}
-                className="w-full px-4 py-3 rounded-lg border border-[#1C1C1C]/15 bg-[#FAF7F2] text-[#1C1C1C] focus:outline-none focus:border-[#C4622D] transition-colors text-sm appearance-none"
-              >
-                <option value="" disabled>Select a topic</option>
-                {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="message" className="block text-xs font-semibold text-[#1C1C1C]/60 uppercase tracking-wide mb-1.5">
-              Message *
-            </label>
-            <textarea
-              id="message" name="message" required rows={5}
-              value={form.message} onChange={handleChange}
-              placeholder="Tell us about yourself or what you're interested in..."
-              className="w-full px-4 py-3 rounded-lg border border-[#1C1C1C]/15 bg-[#FAF7F2] text-[#1C1C1C] placeholder-[#1C1C1C]/30 focus:outline-none focus:border-[#C4622D] transition-colors text-sm resize-none"
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={status === 'sending'}
-            className="btn-terra w-full justify-center disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {status === 'sending' ? 'Sending…' : 'Send Message'}
-          </button>
-        </form>
-      )}
-    </div>
+      <Button
+        type="submit"
+        isDisabled={status === 'sending'}
+        className="bg-terra text-white font-semibold rounded-full w-full h-13 text-lg shadow-[0_12px_28px_-12px_rgba(28,28,28,0.45)] hover:brightness-110 disabled:opacity-60"
+      >
+        {status === 'sending' ? 'Sending…' : 'Send My Enquiry'}
+        <Icon name="lucide:send" size={18} />
+      </Button>
+    </form>
   )
+}
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: CONTACT_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 }
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#FAF7F2]">
-      {/* Hero */}
-      <section className="relative bg-[#1C1C1C] pt-32 pb-20 px-6 text-center overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0"
-             style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 40%,rgba(196,98,45,0.12) 0%,transparent 70%)' }} />
-        <p className="text-[#D4A843] uppercase tracking-[0.3em] text-xs font-semibold mb-3">Get in Touch</p>
-        <h1 className="font-serif text-5xl md:text-6xl font-bold text-[#FAF7F2] mb-5">Contact Us</h1>
-        <p className="text-[#FAF7F2]/55 text-lg max-w-xl mx-auto">
-          Ready to start your art journey? Have a question or want to plan an event? We&apos;d love to hear from you.
-        </p>
-      </section>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
 
-      {/* Main content */}
-      <section className="section-pad">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-14">
-          {/* Contact form */}
-          <ScrollReveal direction="left">
-            <Suspense fallback={
-              <div className="bg-white rounded-2xl shadow-xl shadow-black/5 p-8 md:p-10 min-h-[400px] flex items-center justify-center">
-                <p className="text-[#1C1C1C]/40 text-sm">Loading form…</p>
-              </div>
-            }>
-              <ContactForm />
-            </Suspense>
+      {/* ================= HERO ================= */}
+      <section className="relative bg-charcoal text-cream overflow-hidden">
+        <div className="wrap px-6 pt-36 pb-16 sm:pt-44 lg:pt-48 text-center">
+          <ScrollReveal direction="none">
+            <p className="eyebrow text-gold justify-center">Get in Touch</p>
           </ScrollReveal>
-
-          {/* Info column */}
-          <ScrollReveal direction="right">
-            <div className="space-y-8">
-              {/* Contact details */}
-              <div className="bg-[#1C1C1C] rounded-2xl p-8 text-[#FAF7F2]">
-                <h3 className="font-serif text-xl font-bold mb-6 text-[#D4A843]">Studio Details</h3>
-                <div className="space-y-4 text-sm">
-                  <div className="flex gap-3">
-                    <span className="text-xl shrink-0">📍</span>
-                    <div>
-                      <p className="font-medium">Address</p>
-                      <p className="text-[#FAF7F2]/55 mt-0.5">1234 Artisan Blvd, Suite 200<br/>Los Angeles, CA 90028</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-3">
-                    <span className="text-xl shrink-0">📞</span>
-                    <div>
-                      <p className="font-medium">Phone</p>
-                      <a href="tel:+13101234567" className="text-[#D4A843] hover:underline mt-0.5 block">(310) 123-4567</a>
-                    </div>
-                  </div>
-                  <div className="flex gap-3">
-                    <span className="text-xl shrink-0">✉️</span>
-                    <div>
-                      <p className="font-medium">Email</p>
-                      <a href="mailto:hello@beyondthecanvas.art" className="text-[#D4A843] hover:underline mt-0.5 block">
-                        hello@beyondthecanvas.art
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Hours */}
-              <div className="bg-[#1C1C1C] rounded-2xl p-8 text-[#FAF7F2]">
-                <h3 className="font-serif text-xl font-bold mb-6 text-[#D4A843]">Studio Hours</h3>
-                <div className="space-y-3">
-                  {HOURS.map(({ day, hours }) => (
-                    <div key={day} className="flex justify-between text-sm py-2 border-b border-white/10 last:border-0">
-                      <span className="text-[#FAF7F2]/60">{day}</span>
-                      <span className="font-medium">{hours}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Social */}
-              <div className="bg-[#1C1C1C] rounded-2xl p-8 text-[#FAF7F2]">
-                <h3 className="font-serif text-xl font-bold mb-4 text-[#D4A843]">Follow Our Journey</h3>
-                <p className="text-[#FAF7F2]/55 text-sm mb-5">
-                  Stay inspired — follow us on social media for behind-the-scenes content, student work, and studio updates.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-                     className="flex items-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm hover:border-[#D4A843]/50 transition-colors">
-                    📸 Instagram
-                  </a>
-                  <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
-                     className="flex items-center gap-2 px-4 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm hover:border-[#D4A843]/50 transition-colors">
-                    👍 Facebook
-                  </a>
-                </div>
-              </div>
-            </div>
+          <SplitTextReveal
+            as="h1"
+            onMount
+            delay={0.1}
+            className="font-serif text-5xl sm:text-6xl font-semibold leading-[1.08] mt-6 max-w-3xl mx-auto"
+          >
+            Art Studio in Katy, TX — Contact Beyond the Canvas
+          </SplitTextReveal>
+          <ScrollReveal delay={0.35}>
+            <p className="text-cream/65 text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl mx-auto">
+              Ready to start creating? Fill out the form below to enquire about classes,
+              private events, birthday parties, or just say hello. We respond to all
+              enquiries within one business day.
+            </p>
           </ScrollReveal>
         </div>
       </section>
-    </div>
+
+      {/* ================= FORM + INFO ================= */}
+      <section className="section-pad bg-cream !pt-14">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-10 items-start">
+          <ScrollReveal direction="left">
+            <Card className="heroui-scope bg-white rounded-[1.25rem] border-0 shadow-[0_30px_60px_-35px_rgba(28,28,28,0.4)] p-7 sm:p-10">
+              <h2 className="font-serif text-3xl font-semibold text-charcoal">Send Us a Message</h2>
+              <p className="text-charcoal/60 mt-2 mb-8">
+                Fill in the form and we&apos;ll be in touch within one business day.
+              </p>
+              <Suspense
+                fallback={<p className="text-charcoal/40 py-10 text-center">Loading form…</p>}
+              >
+                <ContactForm />
+              </Suspense>
+            </Card>
+          </ScrollReveal>
+
+          <div className="space-y-6">
+            <ScrollReveal direction="right">
+              <div className="bg-charcoal text-cream rounded-[1.25rem] p-7 sm:p-8">
+                <h3 className="font-serif text-2xl font-semibold text-gold">Studio Info</h3>
+                <div className="space-y-5 mt-6">
+                  <p className="flex gap-3.5">
+                    <Icon name="lucide:map-pin" size={21} className="text-terra shrink-0 mt-0.5" />
+                    <span>
+                      <span className="font-semibold block">Address</span>
+                      <span className="text-cream/60">
+                        {STUDIO.addressLines[0]}
+                        <br />
+                        {STUDIO.addressLines[1]}
+                      </span>
+                    </span>
+                  </p>
+                  <p className="flex gap-3.5">
+                    <Icon name="lucide:phone" size={21} className="text-terra shrink-0 mt-0.5" />
+                    <span>
+                      <span className="font-semibold block">Phone</span>
+                      <a href={STUDIO.phoneHref} className="text-gold hover:underline">
+                        {STUDIO.phoneDisplay}
+                      </a>
+                    </span>
+                  </p>
+                  <p className="flex gap-3.5">
+                    <Icon name="lucide:mail" size={21} className="text-terra shrink-0 mt-0.5" />
+                    <span>
+                      <span className="font-semibold block">Email</span>
+                      <a href={STUDIO.emailHref} className="text-gold hover:underline break-all">
+                        {STUDIO.email}
+                      </a>
+                    </span>
+                  </p>
+                </div>
+                <div className="border-t border-cream/10 mt-7 pt-6">
+                  <p className="font-semibold flex items-center gap-2.5">
+                    <Icon name="lucide:clock" size={19} className="text-terra" />
+                    Studio Hours
+                  </p>
+                  <dl className="mt-4 space-y-2.5">
+                    {STUDIO.hours.map((h) => (
+                      <div key={h.days} className="flex justify-between gap-4">
+                        <dt className="text-cream/55">{h.days}</dt>
+                        <dd className="font-medium text-right">{h.time}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+                <div className="border-t border-cream/10 mt-7 pt-6">
+                  <p className="font-semibold mb-4">Follow Us</p>
+                  <div className="flex gap-3">
+                    {STUDIO.socials.map((s) => (
+                      <a
+                        key={s.label}
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${STUDIO.name} on ${s.label}`}
+                        className="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center text-cream/80 hover:bg-terra hover:border-terra hover:text-white transition-colors"
+                      >
+                        <Icon name={s.icon} size={19} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal direction="right" delay={0.1}>
+              <div className="rounded-[1.25rem] overflow-hidden shadow-[0_24px_50px_-30px_rgba(28,28,28,0.45)]">
+                <iframe
+                  src={STUDIO.mapsEmbedUrl}
+                  title="Map — Beyond the Canvas Art Studio, 25031 Westheimer Pkwy Ste 920, Katy, TX 77494"
+                  className="w-full h-72 block border-0"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= FAQ ================= */}
+      <section className="section-pad bg-paper !pt-4">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-[1fr_1.7fr] gap-12">
+          <ScrollReveal>
+            <p className="eyebrow text-terra">Before You Book</p>
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight mt-5">
+              Katy Art Class Booking FAQ
+            </h2>
+            <p className="text-charcoal/65 text-lg leading-relaxed mt-5">
+              Everything you need to know before your first session.
+            </p>
+          </ScrollReveal>
+          <ScrollReveal delay={0.1}>
+            <Faq items={CONTACT_FAQS} />
+          </ScrollReveal>
+        </div>
+      </section>
+    </>
   )
 }

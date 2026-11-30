@@ -1,9 +1,9 @@
 export const SITE_NAME = "Beyond the Canvas Art Studio";
 export const SITE_URL = "https://farnazartstudio.com";
 export const DEFAULT_DESCRIPTION =
-  "A luxury art studio in Los Angeles led by Iranian-American artist Farnaz Amin. Oil painting, watercolor, resin art, private classes, and events for all ages.";
+  "Beyond the Canvas by Farnaz Amin offers affordable oil painting, sketching, acrylic, watercolor, resin art, camps, and self paced lessons in Katy, TX.";
 
-export const SOCIAL_IMAGE_PATH = "/images/logo-v-main.svg";
+export const SOCIAL_IMAGE_PATH = "/art/slideshow/1.1.webp";
 
 export function absoluteUrl(path = "/") {
   const normalized = path.startsWith("/") ? path : `/${path}`;

@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next'
+
+export const dynamic = 'force-static'
 import { SITE_NAME, SITE_URL } from '@/lib/seo'
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -6,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: SITE_NAME,
     short_name: 'Beyond Canvas',
     description:
-      'Los Angeles art studio offering painting classes, workshops, private lessons, and creative events for all ages.',
+      'Katy, TX art studio offering painting classes, workshops, camps, private lessons, and creative events for all ages.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

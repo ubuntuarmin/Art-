@@ -1,12 +1,18 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/seo'
-import { CLASS_PROGRAMS } from '@/lib/classes'
+import { LANDING_PAGES } from '@/lib/landings'
 
-const routes: Array<{ path: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }> = [
+export const dynamic = 'force-static'
+
+const routes: Array<{
+  path: string
+  changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
+  priority: number
+}> = [
   { path: '/', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/classes', changeFrequency: 'weekly', priority: 0.9 },
-  ...CLASS_PROGRAMS.map((program) => ({
-    path: `/classes/${program.slug}`,
+  ...LANDING_PAGES.map((page) => ({
+    path: `/${page.slug}`,
     changeFrequency: 'weekly' as const,
     priority: 0.85,
   })),

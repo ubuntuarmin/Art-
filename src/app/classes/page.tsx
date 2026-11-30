@@ -1,144 +1,133 @@
-'use client'
-import { useRef } from 'react'
 import Link from 'next/link'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ScrollReveal from '@/components/ScrollReveal'
-import { CLASS_PROGRAMS } from '@/lib/classes'
+import SplitTextReveal from '@/components/SplitTextReveal'
+import ClassesGrid from '@/components/ClassesGrid'
+import Icon from '@/components/Icon'
+import { STUDIO } from '@/lib/site'
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
+const STRIP = [
+  { icon: 'lucide:palette', big: '4+', small: 'Class types, and more coming soon' },
+  { icon: 'lucide:calendar-days', big: '4–8', small: 'Sessions / month' },
+  { icon: 'lucide:user', big: '1-on-1', small: 'Classes tailored to you' },
+  { icon: 'lucide:package-check', big: '100%', small: 'Materials can be included' },
+]
 
-const levelColors: Record<string, string> = {
-  Beginner: 'bg-[#7A9E7E]/20 text-[#7A9E7E]',
-  Advanced: 'bg-[#C4622D]/20 text-[#C4622D]',
-  'All Levels': 'bg-[#D4A843]/20 text-[#D4A843]',
-  'Beginner to Intermediate': 'bg-[#D4A843]/20 text-[#D4A843]',
-  'N/A': 'bg-white/10 text-white/50',
-}
+const EVENT_BULLETS = [
+  'Dedicated studio space exclusively for your group',
+  'All materials, tools, and aprons provided',
+  'Personal instruction from a lead artist',
+  'Choose your own project — resin, painting, or a custom activity',
+  'Option to bring your own refreshments, snacks provided',
+]
 
 export default function ClassesPage() {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  useGSAP(() => {
-    gsap.from('.class-card', {
-      y: 60,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.1,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: '.classes-grid', start: 'top 80%' },
-    })
-  }, { scope: containerRef })
-
   return (
-    <div ref={containerRef} className="min-h-screen bg-[#1C1C1C]">
-      <section className="relative pt-32 pb-20 px-6 text-center overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 60% 50% at 50% 40%,rgba(212,168,67,0.1) 0%,transparent 70%)',
-          }}
-        />
-        <p className="text-[#D4A843] uppercase tracking-[0.3em] text-xs font-semibold mb-3">Classes in Katy, TX</p>
-        <h1 className="font-serif text-5xl md:text-7xl font-bold text-[#FAF7F2] mb-5">
-          Choose Your Art Class
-        </h1>
-        <p className="text-[#FAF7F2]/55 text-lg max-w-2xl mx-auto mb-8">
-          Select a class to view full details, curriculum highlights, and booking options at Beyond the Canvas Art Studio.
-        </p>
-        <a href="#classes" className="btn-terra">Browse Classes</a>
-      </section>
-
-      <section id="classes" className="section-pad">
-        <div className="mx-auto max-w-7xl">
-          <ScrollReveal className="text-center mb-12">
-            <h2 className="font-serif text-3xl font-bold text-[#FAF7F2]">Art Programs & Workshops</h2>
+    <>
+      {/* ================= HERO ================= */}
+      <section className="relative bg-charcoal text-cream overflow-hidden">
+        <div className="wrap px-6 pt-36 pb-16 sm:pt-44 lg:pt-48 text-center">
+          <ScrollReveal direction="none">
+            <p className="eyebrow text-gold justify-center">Classes in Katy, TX</p>
           </ScrollReveal>
-
-          <div className="classes-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CLASS_PROGRAMS.map(({ slug, icon, title, shortDescription, ages, duration, level, sessions, accent }) => (
-              <div
-                key={slug}
-                className="class-card group bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-[#D4A843]/40 hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="p-6 pb-0">
-                  <div className="flex items-start justify-between mb-4">
-                    <span className="text-4xl">{icon}</span>
-                    <span className={`text-xs font-medium px-3 py-1 rounded-full ${levelColors[level] ?? 'bg-white/10 text-white/50'}`}>
-                      {level}
-                    </span>
-                  </div>
-                  <h3 className="font-serif text-xl font-bold text-[#FAF7F2] mb-2">{title}</h3>
-                  <p className="text-[#FAF7F2]/55 text-sm leading-relaxed">{shortDescription}</p>
-                </div>
-
-                <div className="p-6 pt-4 space-y-2">
-                  <div className="flex gap-4 text-xs text-[#FAF7F2]/40">
-                    <span>👥 {ages}</span>
-                    <span>⏱ {duration}</span>
-                  </div>
-                  <div className="text-xs text-[#FAF7F2]/40">🗓 {sessions}</div>
-                </div>
-
-                <div className="p-6 pt-0 border-t border-white/10">
-                  <Link
-                    href={`/classes/${slug}`}
-                    className="inline-flex items-center justify-center w-full text-sm font-medium px-4 py-3 rounded-lg transition-all duration-200"
-                    style={{ background: `${accent}22`, color: accent }}
-                  >
-                    View Class Details →
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+          <SplitTextReveal
+            as="h1"
+            onMount
+            delay={0.1}
+            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] mt-6 max-w-4xl mx-auto"
+          >
+            Lessons in Katy, TX for Every Artist
+          </SplitTextReveal>
+          <ScrollReveal delay={0.35}>
+            <p className="text-cream/65 text-lg sm:text-xl leading-relaxed mt-6 max-w-2xl mx-auto">
+              Browse our full range of art classes, from introductory workshops to advanced
+              ongoing courses. All skill levels welcome, all materials can be provided.
+            </p>
+            <p className="inline-flex items-center gap-2.5 mt-7 rounded-full border border-cream/20 px-5 py-2.5 text-cream/75">
+              <Icon name="lucide:calendar-clock" size={18} className="text-gold" />
+              Classes run Monday through Saturday. Book in advance, popular sessions fill
+              quickly.
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
-      <section className="section-pad bg-[#FAF7F2]">
-        <div className="mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          {[
-            {
-              icon: '📦',
-              title: 'All Materials Included',
-              desc: 'Professional-grade art supplies are available for each workshop so students can focus fully on creating.',
-            },
-            {
-              icon: '🔄',
-              title: 'Flexible Scheduling',
-              desc: 'Weekday and weekend options are available, with private sessions by appointment.',
-            },
-            {
-              icon: '❤️',
-              title: 'Small Class Sizes',
-              desc: 'Small groups ensure personalized support and meaningful progress in every session.',
-            },
-          ].map(({ icon, title, desc }) => (
-            <ScrollReveal key={title}>
-              <div className="p-6">
-                <span className="text-4xl block mb-4">{icon}</span>
-                <h3 className="font-serif text-xl font-bold text-[#1C1C1C] mb-3">{title}</h3>
-                <p className="text-[#1C1C1C]/60 text-sm leading-relaxed">{desc}</p>
-              </div>
-            </ScrollReveal>
-          ))}
+      {/* ================= GRID ================= */}
+      <section className="section-pad bg-paper !pt-14">
+        <div className="wrap">
+          <ClassesGrid />
+
+          {/* Legacy stat strip */}
+          <ScrollReveal>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-terra rounded-2xl overflow-hidden mt-16 shadow-[0_25px_50px_-25px_rgba(28,28,28,0.45)]">
+              {STRIP.map((s) => (
+                <div key={s.small} className="bg-terra text-white px-6 py-8 text-center">
+                  <p className="font-serif text-3xl font-semibold mt-3">{s.big}</p>
+                  <p className="text-white/75 mt-1">{s.small}</p>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      <section className="section-pad text-center bg-[#1C1C1C]">
-        <ScrollReveal>
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#FAF7F2] mb-5">
-            Need Help Choosing a Class?
-          </h2>
-          <p className="text-[#FAF7F2]/55 max-w-md mx-auto mb-8">
-            Contact our Katy studio and we&apos;ll recommend the best class for your goals, schedule, and experience level.
-          </p>
-          <Link href="/contact" className="btn-terra">Get Personalized Advice</Link>
-        </ScrollReveal>
+      {/* ================= PRIVATE EVENTS ================= */}
+      <section className="section-pad bg-cream !pt-2">
+        <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-paper rounded-[2rem] p-8 sm:p-12">
+          <ScrollReveal>
+            <p className="eyebrow text-terra">Private & Group Art Events</p>
+            <h2 className="font-serif text-4xl font-semibold leading-tight mt-4">
+              Celebrate Creatively, Together
+            </h2>
+            <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
+              Transform your next celebration into a creative experience. We host private
+              events for birthday parties, hen parties, corporate team-building, date
+              nights, and more, all tailored to your group.
+            </p>
+            <Link href="/contact" className="btn-terra mt-8">
+              Plan a Private Event
+            </Link>
+          </ScrollReveal>
+          <ScrollReveal delay={0.12}>
+            <ul className="space-y-4">
+              {EVENT_BULLETS.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3.5 bg-white rounded-2xl px-5 py-4 text-charcoal/80 shadow-[0_14px_30px_-22px_rgba(28,28,28,0.4)]"
+                >
+                  <span className="w-6 h-6 rounded-full bg-terra/12 text-terra flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon name="lucide:check" size={15} />
+                  </span>
+                  <span className="text-lg">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </ScrollReveal>
+        </div>
       </section>
-    </div>
+
+      {/* ================= HELP CHOOSING ================= */}
+      <section className="section-pad bg-charcoal text-cream text-center !pt-16">
+        <div className="wrap max-w-2xl">
+          <ScrollReveal>
+            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
+              Need Help Choosing a Class?
+            </h2>
+            <p className="text-cream/60 text-lg leading-relaxed mt-5">
+              Contact our Katy studio and we&apos;ll recommend the best class for your
+              goals, schedule, and experience level.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 mt-9">
+              <Link href="/contact" className="btn-terra">
+                Get Personalized Advice
+              </Link>
+              <a href={STUDIO.phoneHref} className="btn-outline-light">
+                <Icon name="lucide:phone" size={18} />
+                {STUDIO.phoneDisplay}
+              </a>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+    </>
   )
 }
