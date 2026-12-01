@@ -5,6 +5,7 @@ import SplitTextReveal from '@/components/SplitTextReveal'
 import ClassesGrid from '@/components/ClassesGrid'
 import Icon from '@/components/Icon'
 import { STUDIO } from '@/lib/site'
+import { PHOTO_DRAGON, PHOTO_SKETCH, PHOTO_SUNFLOWER } from '@/lib/photos'
 
 const STRIP = [
   { icon: 'lucide:palette', big: '4+', small: 'Class types, and more coming soon' },
@@ -48,9 +49,9 @@ export default function ClassesPage() {
           <ScrollReveal delay={0.45}>
             <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mt-12">
               {[
-                { src: '/images/sub_page/oil.jpeg', alt: 'Oil painting class at Beyond the Canvas' },
-                { src: '/images/sub_page/summer.jpg', alt: 'Summer art camp at Beyond the Canvas' },
-                { src: '/images/sub_page/craft.jpg', alt: 'Crafting workshop at Beyond the Canvas' },
+                { src: PHOTO_DRAGON, alt: 'Student painting a sea dragon canvas at Beyond the Canvas' },
+                { src: PHOTO_SKETCH, alt: 'Young student sketching at an easel at Beyond the Canvas' },
+                { src: PHOTO_SUNFLOWER, alt: 'Student painting a sunflower canvas at Beyond the Canvas' },
               ].map((photo) => (
                 <div key={photo.src} className="frame-mat">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">

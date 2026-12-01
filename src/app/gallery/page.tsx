@@ -89,27 +89,6 @@ export default function GalleryPage() {
               reflects her unique mastery of light, color, and emotion.
             </p>
           </ScrollReveal>
-          <ScrollReveal delay={0.45}>
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto mt-12">
-              {[
-                { src: '/images/gallery/g9.webp', alt: 'Original oil painting by Farnaz Amin' },
-                { src: '/images/gallery/IMG_8147.webp', alt: 'Oil painting from the Beyond the Canvas gallery' },
-                { src: '/images/gallery/5.5.webp', alt: 'Original oil painting by Farnaz Amin' },
-              ].map((photo) => (
-                <div key={photo.src} className="frame-mat">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 768px) 33vw, 240px"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 

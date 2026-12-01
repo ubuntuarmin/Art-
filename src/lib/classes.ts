@@ -13,7 +13,7 @@
  * (e.g. /oil-painting-sketching-katy-tx), matching the live URLs.
  */
 
-import { PHOTO_MANDALA, PHOTO_CELEBRATION, PHOTO_TEAM, PHOTO_DATENIGHT } from './photos'
+import { PHOTO_MANDALA, PHOTO_CELEBRATION, PHOTO_TEAM, PHOTO_DATENIGHT, PHOTO_OIL_CARD, PHOTO_SUMMER_CARD, PHOTO_CRAFT_CARD } from './photos'
 
 export interface ProgramMeta {
   slug: string
@@ -57,7 +57,7 @@ export const PROGRAMS: ProgramMeta[] = [
     price: '$39–50 / session',
     bookingUrl: 'https://cp.mystudio.io/m/?urlparams=8322874323/16404/89985//1766181600',
     supplyBookingUrl: 'https://cp.mystudio.io/m/?urlparams=8322874323/16404/93516//1777563253',
-    image: '/images/sub_page/oil.jpeg',
+    image: PHOTO_OIL_CARD,
     contactInterest: 'Oil painting',
     accent: '#A04E22',
   },
@@ -144,7 +144,7 @@ export const PROGRAMS: ProgramMeta[] = [
     group: 'Small-group hands-on workshops',
     schedule: 'Flexible weekly schedule',
     price: 'Contact for pricing',
-    image: '/images/sub_page/craft.jpg',
+    image: PHOTO_CRAFT_CARD,
     contactInterest: 'Crafts',
     accent: '#A04E22',
   },
@@ -162,7 +162,7 @@ export const PROGRAMS: ProgramMeta[] = [
     schedule: 'Mon – Fri 9:00 am – 2:00 pm',
     price: '$65 / day or $300 for 5 days',
     bookingUrl: 'https://cp.mystudio.io/e/?=8322874323/16404/813270//1775777052',
-    image: '/images/sub_page/summer.jpg',
+    image: PHOTO_SUMMER_CARD,
     contactInterest: 'Other',
     accent: '#A04E22',
   },

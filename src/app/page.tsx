@@ -13,7 +13,7 @@ import Stats from '@/components/Stats'
 import Faq from '@/components/Faq'
 import Icon from '@/components/Icon'
 import { PROGRAMS } from '@/lib/classes'
-import { PHOTO_SLIDE1, PHOTO_SLIDE2, PHOTO_SLIDE3 } from '@/lib/photos'
+import { PHOTO_SLIDE1, PHOTO_SLIDE2, PHOTO_SLIDE3, PHOTO_OCEAN, PHOTO_PITCHER } from '@/lib/photos'
 import { HOME_FAQS, STUDIO } from '@/lib/site'
 import { SOCIAL_IMAGE_PATH } from '@/lib/seo'
 
@@ -53,6 +53,10 @@ const HERO_SLIDES = [
     alt: 'A student painting a portrait at Beyond the Canvas Art Studio in Katy, TX',
   },
   {
+    src: PHOTO_OCEAN,
+    alt: 'A student painting an ocean and ice canvas at Beyond the Canvas Art Studio',
+  },
+  {
     src: PHOTO_SLIDE1,
     alt: 'A student painting a still life at an easel at Beyond the Canvas Art Studio',
   },
@@ -83,6 +87,10 @@ const HERO_SLIDES = [
   {
     src: '/images/Slideshow/5.1.webp',
     alt: 'A student painting a seascape at an easel',
+  },
+  {
+    src: PHOTO_PITCHER,
+    alt: 'A student painting a still life with a white pitcher at Beyond the Canvas Art Studio',
   },
 ]
 
