@@ -1,4 +1,4 @@
-import { PHOTO_MANDALA, PHOTO_CELEBRATION, PHOTO_TEAM, PHOTO_DATENIGHT, PHOTO_OIL_CARD, PHOTO_SUMMER_CARD, PHOTO_CRAFT_CARD } from './photos'
+import { PHOTO_MANDALA, PHOTO_CELEBRATION, PHOTO_TEAM, PHOTO_DATENIGHT, PHOTO_OIL_CARD, PHOTO_SUMMER_CARD, PHOTO_CRAFT_CARD } from './photos-cards'
 
 export interface LandingFaq { q: string; a: string }
 export interface LandingPage { slug: string; seoTitle: string; seoDescription: string; h1: string; hero: string; overview: string; steps: { title: string; description: string }[]; why: string; idealFor: string; learn: string[]; faqs: LandingFaq[]; meta: Record<string, string>; icon: string; image: string }

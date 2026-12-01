@@ -150,13 +150,13 @@ export default function Footer() {
           </span>
           <p className="text-lg text-cream/70 text-center md:text-right">
             Designed and developed by{' '}
-            <span className="font-semibold text-terra">A&amp;R Web Studio</span>
+            <span className="font-semibold text-[#D97B45]">A&amp;R Web Studio</span>
             <span className="mx-2.5 text-cream/30" aria-hidden="true">
               ·
             </span>
             <a
               href="tel:+13468764145"
-              className="font-semibold text-terra whitespace-nowrap underline decoration-terra/40 underline-offset-4 hover:text-cream hover:decoration-cream/40 transition-colors"
+              className="font-semibold text-[#D97B45] whitespace-nowrap underline decoration-[#D97B45]/40 underline-offset-4 hover:text-cream hover:decoration-cream/40 transition-colors"
             >
               +1 346 876 4145
             </a>

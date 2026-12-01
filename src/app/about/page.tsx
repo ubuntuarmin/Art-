@@ -4,7 +4,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 import SplitTextReveal from '@/components/SplitTextReveal'
 import Stats from '@/components/Stats'
 import Icon from '@/components/Icon'
-import { PHOTO_FARNAZ_MANDALA, PHOTO_FARNAZ_ROSES } from '@/lib/photos'
+import { PHOTO_FARNAZ_MANDALA, PHOTO_FARNAZ_ROSES } from '@/lib/photos-about'
 
 const VALUES = [
   {

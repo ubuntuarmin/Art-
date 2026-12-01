@@ -5,7 +5,7 @@ import SplitTextReveal from '@/components/SplitTextReveal'
 import ClassesGrid from '@/components/ClassesGrid'
 import Icon from '@/components/Icon'
 import { STUDIO } from '@/lib/site'
-import { PHOTO_DRAGON, PHOTO_SKETCH, PHOTO_SUNFLOWER } from '@/lib/photos'
+import { PHOTO_DRAGON, PHOTO_SKETCH, PHOTO_SUNFLOWER } from '@/lib/photos-classes'
 
 const STRIP = [
   { icon: 'lucide:palette', big: '4+', small: 'Class types, and more coming soon' },

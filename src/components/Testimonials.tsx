@@ -16,7 +16,7 @@ export default function Testimonials() {
 
   return (
     <div className="max-w-3xl mx-auto text-center">
-      <div className="flex justify-center gap-1 mb-6" aria-label="5 star review">
+      <div className="flex justify-center gap-1 mb-6" role="img" aria-label="5 star review">
         {Array.from({ length: 5 }).map((_, i) => (
           <Icon key={i} name="lucide:star" size={20} className="text-gold fill-gold" />
         ))}

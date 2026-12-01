@@ -44,8 +44,8 @@ export default function SplitTextReveal({
         hidden: {},
         show: { transition: { staggerChildren: stagger, delayChildren: delay } },
       }}
-      aria-label={children}
     >
+      <span className="sr-only">{children}</span>
       {words.map((word, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom" aria-hidden="true">
           <motion.span

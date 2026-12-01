@@ -13,7 +13,7 @@
  * (e.g. /oil-painting-sketching-katy-tx), matching the live URLs.
  */
 
-import { PHOTO_MANDALA, PHOTO_CELEBRATION, PHOTO_TEAM, PHOTO_DATENIGHT, PHOTO_OIL_CARD, PHOTO_SUMMER_CARD, PHOTO_CRAFT_CARD } from './photos'
+import { PHOTO_MANDALA, PHOTO_CELEBRATION, PHOTO_TEAM, PHOTO_DATENIGHT, PHOTO_OIL_CARD, PHOTO_SUMMER_CARD, PHOTO_CRAFT_CARD } from './photos-cards'
 
 export interface ProgramMeta {
   slug: string

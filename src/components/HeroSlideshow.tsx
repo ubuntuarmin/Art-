@@ -68,7 +68,7 @@ export default function HeroSlideshow({ images }: { images: HeroSlide[] }) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <div className="flex justify-center mt-4" aria-label="Hero photos">
+      <div className="flex justify-center mt-4" role="group" aria-label="Hero photos">
         {images.map((image, i) => (
           <button
             key={i}
