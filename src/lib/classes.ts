@@ -120,7 +120,7 @@ export const PROGRAMS: ProgramMeta[] = [
     category: 'craft',
     categoryLabel: 'Resin Classes',
     cardDescription:
-      'Master the brilliant, glossy finish of epoxy resin. Learn safe handling, vibrant pigment blending, and fluid pouring mechanics.',
+      'Learn the glossy finish of epoxy resin: safe handling, pigment blending, and fluid pouring.',
     level: 'All Levels',
     duration: '2 hrs',
     group: 'Hands-on practical sessions',

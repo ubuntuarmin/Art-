@@ -351,13 +351,11 @@ export default function HomePage() {
             </SplitTextReveal>
             <ScrollReveal delay={0.1}>
               <p className="text-charcoal/70 text-lg leading-relaxed mt-6">
-                Meet Farnaz Amin, a passionate, kind, and experienced artist. With over 25
-                years of teaching experience, she brings passion, creativity, and cultural
-                depth to every class and canvas.
+                Meet Farnaz Amin, the artist behind the studio. With over 25
+                years of teaching experience, she teaches every class herself, from first sketch to finished canvas.
               </p>
               <p className="text-charcoal/70 text-lg leading-relaxed mt-4">
-                Each class is tailored to the individual student. You are guided with
-                intention, then encouraged to push beyond step-by-step instruction so your
+                Each class is tailored to the individual student. You get step-by-step guidance first, then room to push past it so your
                 own ideas, style, and artistic voice can fully thrive.
               </p>
               <Link href="/about" className="btn-outline-dark mt-9">

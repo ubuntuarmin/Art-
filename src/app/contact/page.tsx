@@ -428,17 +428,6 @@ export default function ContactPage() {
                 </div>
               </div>
             </ScrollReveal>
-            <ScrollReveal direction="right" delay={0.1}>
-              <div className="rounded-[1.25rem] overflow-hidden shadow-lift">
-                <Image
-                  src="/images/index/teen_1.webp"
-                  alt="Teen students painting during a class at Beyond the Canvas in Katy, TX"
-                  width={800}
-                  height={600}
-                  className="w-full h-56 object-cover block"
-                />
-              </div>
-            </ScrollReveal>
             <ScrollReveal direction="right" delay={0.15}>
               <div className="rounded-[1.25rem] overflow-hidden shadow-lift">
                 <iframe

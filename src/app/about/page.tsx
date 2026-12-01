@@ -62,7 +62,7 @@ const JOURNEY = [
   },
   {
     title: 'A Living Art Community',
-    text: 'Today, Beyond the Canvas offers oil painting, drawing, crafts, resin art, and fine art classes, art camps, private events, and unforgettable birthday parties.',
+    text: 'Today, Beyond the Canvas offers oil painting, drawing, crafts, resin art, and fine art classes, art camps, private events, and birthday parties.',
   },
 ]
 
@@ -285,7 +285,7 @@ export default function AboutPage() {
               More Than a Studio. A Community.
             </h2>
             <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
-              Beyond the Canvas is home to a vibrant creative community: students who
+              Beyond the Canvas is home to a busy creative community: students who
               become friends, who inspire each other, who share their artistic journeys.
               Come for the classes; stay for the people.
             </p>

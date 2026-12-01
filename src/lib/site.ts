@@ -97,7 +97,7 @@ export const CONTACT_FAQS = [
   },
   {
     q: "Can I gift a class?",
-    a: "Yes! We sell gift vouchers in any denomination — perfect for birthdays, anniversaries, or a thoughtful treat. Shoot us a text for details.",
+    a: "Yes, we sell gift vouchers in any denomination — perfect for birthdays, anniversaries, or a thoughtful treat. Shoot us a text for details.",
   },
   {
     q: "What's your cancellation policy?",

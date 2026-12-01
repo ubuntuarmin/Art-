@@ -1,5 +1,5 @@
 'use client'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform, useMotionTemplate } from 'framer-motion'
 
 const TEXT = 'Art Classes in Katy, TX at Beyond the Canvas'
 
@@ -17,6 +17,12 @@ const MASK_IMAGE = '/images/Slideshow/2.3.webp'
 export default function MaskedHeadline() {
   const reduce = useReducedMotion()
   const words = TEXT.split(' ')
+  // As the visitor scrolls away from the hero, the painting inside
+  // "Canvas" drifts, so the letters reveal a different part of the
+  // roses canvas. Owner request, 2026-11-30.
+  const { scrollY } = useScroll()
+  const bgY = useTransform(scrollY, [0, 650], [12, 88])
+  const maskBgPos = useMotionTemplate`50% ${bgY}%`
 
   if (reduce) {
     return <h1 className="font-serif h-display-hero font-semibold">{TEXT}</h1>
@@ -43,7 +49,11 @@ export default function MaskedHeadline() {
             <span key={i} className="inline-block" aria-hidden="true">
               <motion.span
                 className="inline-block will-change-transform text-mask-img"
-                style={{ backgroundImage: `url(${MASK_IMAGE})` }}
+                style={{
+                  backgroundImage: `url(${MASK_IMAGE})`,
+                  backgroundSize: '135% auto',
+                  backgroundPosition: reduce ? '50% 32%' : maskBgPos,
+                }}
                 variants={{
                   hidden: { y: '0.35em', opacity: 0 },
                   show: {
