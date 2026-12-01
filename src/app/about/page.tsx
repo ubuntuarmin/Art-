@@ -4,6 +4,7 @@ import ScrollReveal from '@/components/ScrollReveal'
 import SplitTextReveal from '@/components/SplitTextReveal'
 import Stats from '@/components/Stats'
 import Icon from '@/components/Icon'
+import { PHOTO_FARNAZ_MANDALA, PHOTO_FARNAZ_ROSES } from '@/lib/photos'
 
 const VALUES = [
   {
@@ -85,7 +86,7 @@ export default function AboutPage() {
               as="h1"
               onMount
               delay={0.1}
-              className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05]"
+              className="font-serif h-display font-semibold"
             >
               Farnaz Amin
             </SplitTextReveal>
@@ -105,8 +106,8 @@ export default function AboutPage() {
             <div className="frame-mat max-w-md mx-auto lg:ml-auto">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
                 <Image
-                  src="/images/Bio/main_farnaz.webp"
-                  alt="Farnaz Amin, founder of Beyond the Canvas Art Studio"
+                  src={PHOTO_FARNAZ_MANDALA}
+                  alt="Farnaz Amin painting a pink and black dot mandala at her Katy studio"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -125,8 +126,8 @@ export default function AboutPage() {
             <div className="frame-mat">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
                 <Image
-                  src="/images/Bio/2_farnaz.webp"
-                  alt="Inside Beyond the Canvas studio in Katy, TX"
+                  src={PHOTO_FARNAZ_ROSES}
+                  alt="Farnaz Amin painting pink roses at Beyond the Canvas studio in Katy, TX"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"

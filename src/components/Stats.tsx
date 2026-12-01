@@ -17,7 +17,7 @@ export default function Stats({ items }: { items: StatItem[] }) {
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-charcoal/10 pt-10 sm:pt-12">
       {items.map((item) => (
         <div key={item.label}>
-          <p className="font-serif text-5xl sm:text-6xl font-semibold leading-none text-charcoal">
+          <p className="font-serif stat-figure font-semibold text-charcoal">
             {item.value}
             {item.accent ? <span className="text-terra">{item.accent}</span> : null}
           </p>

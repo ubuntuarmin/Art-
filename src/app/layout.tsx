@@ -45,9 +45,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: '/images/fav.svg', type: 'image/svg+xml' }],
-    shortcut: ['/images/fav.svg'],
-    apple: [{ url: '/images/fav.svg' }],
+    icon: [{ url: '/images/byond--140x89.webp', type: 'image/webp' }],
+    shortcut: ['/images/byond--140x89.webp'],
+    apple: [{ url: '/images/byond--140x89.webp' }],
   },
   manifest: '/manifest.webmanifest',
   openGraph: {

@@ -79,7 +79,7 @@ export default function GalleryPage() {
             as="h1"
             onMount
             delay={0.1}
-            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05]"
+            className="font-serif h-display font-semibold"
           >
             Oil Paintings
           </SplitTextReveal>
@@ -129,9 +129,10 @@ export default function GalleryPage() {
                     alt={img.alt}
                     width={800}
                     height={1000}
-                    sizes="(max-width: 768px) 50vw, 33vw"
+                    sizes="(max-width: 768px) 44vw, (max-width: 1280px) 31vw, 397px"
                     className="w-full h-auto object-cover"
-                    loading={i < 6 ? 'eager' : 'lazy'}
+                    loading={i < 4 ? 'eager' : 'lazy'}
+                    decoding="async"
                   />
                   <span className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/25 transition-colors duration-500 flex items-center justify-center">
                     <span className="w-12 h-12 rounded-full bg-cream text-charcoal flex items-center justify-center shadow-lift opacity-0 group-hover:opacity-100 transition-opacity duration-500">

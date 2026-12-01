@@ -25,6 +25,7 @@ export default function ProgramCard({
           src={program.image}
           alt={`${program.title} at Beyond the Canvas Art Studio in Katy, TX`}
           fill
+          loading="lazy"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover"
         />

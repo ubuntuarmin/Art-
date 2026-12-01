@@ -329,7 +329,7 @@ export default function ContactPage() {
             as="h1"
             onMount
             delay={0.1}
-            className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05] max-w-3xl mx-auto"
+            className="font-serif h-display font-semibold max-w-3xl mx-auto"
           >
             Art Studio in Katy, TX — Contact Beyond the Canvas
           </SplitTextReveal>

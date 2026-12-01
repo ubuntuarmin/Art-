@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: [
       {
-        url: '/images/Bio/main_farnaz.webp',
+        url: '/images/Bio/2_farnaz.webp',
         alt: 'Farnaz Amin, founder of Beyond the Canvas Art Studio',
       },
     ],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/images/Bio/main_farnaz.webp'],
+    images: ['/images/Bio/2_farnaz.webp'],
   },
 }
 

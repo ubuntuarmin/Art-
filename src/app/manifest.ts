@@ -18,9 +18,9 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ['art', 'education', 'lifestyle'],
     icons: [
       {
-        src: '/images/fav.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
+        src: '/images/byond--140x89.webp',
+        sizes: '140x89',
+        type: 'image/webp',
       },
     ],
     id: SITE_URL,

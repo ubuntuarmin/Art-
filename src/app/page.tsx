@@ -3,6 +3,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import ScrollReveal from '@/components/ScrollReveal'
 import SplitTextReveal from '@/components/SplitTextReveal'
+import MaskedHeadline from '@/components/MaskedHeadline'
+import Parallax from '@/components/Parallax'
 import HeroSlideshow from '@/components/HeroSlideshow'
 import ProgramCard from '@/components/ProgramCard'
 import Marquee from '@/components/Marquee'
@@ -122,49 +124,35 @@ export default function HomePage() {
 
       {/* ================= HERO ================= */}
       <section className="bg-cream text-charcoal">
-        <div className="wrap px-6 pt-32 pb-14 sm:pt-40 lg:pt-44 lg:pb-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
-          <div>
-            <SplitTextReveal
-              as="h1"
-              onMount
-              delay={0.15}
-              className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05]"
-            >
-              Art Classes in Katy, TX at Beyond the Canvas
-            </SplitTextReveal>
-            <ScrollReveal delay={0.45}>
-              <p className="text-charcoal/70 text-lg sm:text-xl leading-relaxed mt-7 max-w-xl">
-                A creative space for all ages to explore and grow through art. We warmly
-                welcome students of every skill level, from first-time beginners to
-                experienced creatives deepening their craft.
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={0.6}>
-              <div className="flex flex-wrap gap-4 mt-9">
-                <Link href="/classes" className="btn-terra">
-                  Browse Classes
-                </Link>
-                <Link href="/gallery" className="btn-outline-dark">
-                  View the Gallery
-                </Link>
-              </div>
-              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-2 mt-8 text-charcoal/50">
-                <Icon name="lucide:map-pin" size={18} className="text-terra shrink-0" />
-                <span>{STUDIO.addressShort}</span>
-                <span className="text-charcoal/50">·</span>
-                <a
-                  href={STUDIO.phoneHref}
-                  className="whitespace-nowrap hover:text-charcoal transition-colors"
-                >
-                  {STUDIO.phoneDisplay}
-                </a>
-              </p>
+        <div className="wrap px-6 pt-32 pb-14 sm:pt-40 lg:pt-44 lg:pb-20">
+          <MaskedHeadline />
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-14 items-center mt-10 lg:mt-16">
+            <div>
+              <ScrollReveal delay={0.45}>
+                <p className="text-charcoal/70 text-lg sm:text-xl leading-relaxed max-w-xl">
+                  A creative space for all ages to explore and grow through art. We warmly
+                  welcome students of every skill level, from first-time beginners to
+                  experienced creatives deepening their craft.
+                </p>
+              </ScrollReveal>
+              <ScrollReveal delay={0.6}>
+                <div className="flex flex-wrap gap-4 mt-9">
+                  <Link href="/classes" className="btn-terra">
+                    Browse Classes
+                  </Link>
+                  <Link href="/gallery" className="btn-outline-dark">
+                    View the Gallery
+                  </Link>
+                </div>
+              </ScrollReveal>
+            </div>
+
+            <ScrollReveal direction="right" delay={0.3}>
+              <Parallax amount={14}>
+                <HeroSlideshow images={HERO_SLIDES} />
+              </Parallax>
             </ScrollReveal>
           </div>
-
-          <ScrollReveal direction="right" delay={0.3}>
-            <HeroSlideshow images={HERO_SLIDES} />
-          </ScrollReveal>
         </div>
       </section>
 
@@ -188,17 +176,19 @@ export default function HomePage() {
       <section className="section-pad bg-cream">
         <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <ScrollReveal direction="left" className="relative order-2 lg:order-1">
-            <div className="frame-mat max-w-md mx-auto lg:mx-0">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
-                <Image
-                  src="/images/index/4.1.2.webp"
-                  alt="A student painting a detailed interior scene at Beyond the Canvas Art Studio"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
+            <Parallax amount={16} className="max-w-md mx-auto lg:mx-0">
+              <div className="frame-mat">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
+                  <Image
+                    src="/images/index/4.1.2.webp"
+                    alt="A student painting a detailed interior scene at Beyond the Canvas Art Studio"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
-            </div>
+            </Parallax>
             <div className="absolute -bottom-6 right-6 bg-charcoal text-cream rounded-2xl px-6 py-4 shadow-lift max-w-[16rem]">
               <p className="font-serif text-lg leading-snug">
                 “Every student is supported at their own pace.”
@@ -206,11 +196,12 @@ export default function HomePage() {
             </div>
           </ScrollReveal>
           <div className="order-1 lg:order-2">
-            <ScrollReveal>
-              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
-                An Art Studio for Kids, Teens, and Adults
-              </h2>
-            </ScrollReveal>
+            <SplitTextReveal
+              as="h2"
+              className="font-serif h-section font-semibold"
+            >
+              An Art Studio for Kids, Teens, and Adults
+            </SplitTextReveal>
             <ScrollReveal delay={0.1}>
               <p className="text-charcoal/70 text-lg leading-relaxed mt-6">
                 Beyond the Canvas is open to everyone. In each class, students are supported
@@ -250,10 +241,10 @@ export default function HomePage() {
       {/* ================= PROGRAMS ================= */}
       <section className="section-pad bg-paper">
         <div className="wrap">
-          <ScrollReveal className="max-w-2xl">
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
+          <ScrollReveal className="max-w-3xl">
+            <SplitTextReveal as="h2" className="font-serif h-section font-semibold">
               Painting Lessons in Katy, TX with Real Technique
-            </h2>
+            </SplitTextReveal>
             <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
               Develop strong foundations in line, proportion, shading, layering, and color
               control, with clear guidance and meaningful practice in every session.
@@ -274,14 +265,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ================= STATEMENT ================= */}
+      <section className="bg-cream">
+        <div className="wrap px-6 py-24 sm:py-32 lg:py-36 text-center">
+          <SplitTextReveal
+            as="p"
+            stagger={0.09}
+            className="font-serif font-semibold text-charcoal mx-auto max-w-5xl text-[clamp(2.6rem,6vw,5.5rem)] leading-[1.08] tracking-[-0.01em]"
+          >
+            Each class is tailored to the individual student.
+          </SplitTextReveal>
+        </div>
+      </section>
+
       {/* ================= EVENTS ================= */}
       <section className="section-pad bg-charcoal text-cream">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-12">
             <ScrollReveal>
-              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
+              <SplitTextReveal as="h2" className="font-serif h-section font-semibold">
                 Private Art Events in Katy, TX
-              </h2>
+              </SplitTextReveal>
               <p className="text-cream/70 text-lg leading-relaxed mt-5">
                 Host your next event at our art studio. We accommodate up to 25 guests for
                 any occasion, including corporate parties, birthdays, girls&apos; nights
@@ -342,11 +346,9 @@ export default function HomePage() {
       <section className="section-pad bg-cream">
         <div className="wrap grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div>
-            <ScrollReveal>
-              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
-                Learn from Farnaz Amin, Head Art Instructor
-              </h2>
-            </ScrollReveal>
+            <SplitTextReveal as="h2" className="font-serif h-section font-semibold">
+              Learn from Farnaz Amin, Head Art Instructor
+            </SplitTextReveal>
             <ScrollReveal delay={0.1}>
               <p className="text-charcoal/70 text-lg leading-relaxed mt-6">
                 Meet Farnaz Amin, a passionate, kind, and experienced artist. With over 25
@@ -364,17 +366,19 @@ export default function HomePage() {
             </ScrollReveal>
           </div>
           <ScrollReveal direction="right" className="relative">
-            <div className="frame-mat max-w-md mx-auto lg:ml-auto">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
-                <Image
-                  src="/images/Bio/main_farnaz.webp"
-                  alt="Farnaz Amin, artist and head instructor at Beyond the Canvas"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
+            <Parallax amount={16} className="max-w-md mx-auto lg:ml-auto">
+              <div className="frame-mat">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem]">
+                  <Image
+                    src="/images/Bio/2_farnaz.webp"
+                    alt="Portrait of Farnaz Amin, artist and head instructor at Beyond the Canvas"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
-            </div>
+            </Parallax>
           </ScrollReveal>
         </div>
       </section>
@@ -384,9 +388,9 @@ export default function HomePage() {
         <div className="wrap">
           <ScrollReveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
+              <SplitTextReveal as="h2" className="font-serif h-section font-semibold">
                 Gallery of Studio Artwork
-              </h2>
+              </SplitTextReveal>
             </div>
             <Link href="/gallery" className="btn-outline-dark">
               Explore the Gallery
@@ -401,11 +405,11 @@ export default function HomePage() {
       {/* ================= TESTIMONIALS ================= */}
       <section className="section-pad bg-charcoal text-cream">
         <div className="wrap">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <SplitTextReveal as="h2" className="font-serif h-section font-semibold">
               Loved by Katy Families
-            </h2>
-          </ScrollReveal>
+            </SplitTextReveal>
+          </div>
           <ScrollReveal>
             <Testimonials />
           </ScrollReveal>
@@ -416,9 +420,9 @@ export default function HomePage() {
       <section className="section-pad bg-cream">
         <div className="wrap grid grid-cols-1 lg:grid-cols-[1fr_1.7fr] gap-12">
           <ScrollReveal>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
+            <SplitTextReveal as="h2" className="font-serif h-section font-semibold">
               Best Art Classes in Katy, TX
-            </h2>
+            </SplitTextReveal>
             <p className="text-charcoal/70 text-lg leading-relaxed mt-5">
               Direct answers for local families and adults searching for painting lessons
               and art classes in Katy.
@@ -438,7 +442,12 @@ export default function HomePage() {
       <section className="bg-terra text-white">
         <div className="wrap px-6 py-16 sm:py-20 text-center">
           <ScrollReveal>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold">Start Your Journey</h2>
+            <SplitTextReveal
+              as="h2"
+              className="font-serif h-section font-semibold text-center"
+            >
+              Start Your Journey
+            </SplitTextReveal>
             <p className="text-white/80 text-lg leading-relaxed mt-4 max-w-xl mx-auto">
               Classes run Monday through Saturday, and popular sessions fill quickly. Book
               in advance to save your spot.

@@ -8,7 +8,7 @@ export interface HeroSlide {
   alt: string
 }
 
-const ADVANCE_MS = 4500
+const ADVANCE_MS = 1800
 
 /**
  * The hero slideshow, restoring the legacy homepage's rotating hero.
@@ -53,7 +53,7 @@ export default function HeroSlideshow({ images }: { images: HeroSlide[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.9, ease: 'easeInOut' }}
+            transition={{ duration: 0.7, ease: 'easeInOut' }}
             className="absolute inset-0"
           >
             <Image
@@ -61,6 +61,7 @@ export default function HeroSlideshow({ images }: { images: HeroSlide[] }) {
               alt={slide.alt}
               fill
               priority={active === 0}
+              loading={active === 0 ? 'eager' : 'lazy'}
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />

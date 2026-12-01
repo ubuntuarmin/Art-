@@ -143,12 +143,24 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="mx-auto max-w-7xl px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-cream/50">
-          <span>
+        <div className="mx-auto max-w-7xl px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <span className="text-sm text-cream/50">
             © {new Date().getFullYear()} Beyond the Canvas Art Studio — Farnaz Amin. All
             rights reserved.
           </span>
-          <span>Designed and developed by A&amp;R Web Studio</span>
+          <p className="text-lg text-cream/70 text-center md:text-right">
+            Designed and developed by{' '}
+            <span className="font-semibold text-terra">A&amp;R Web Studio</span>
+            <span className="mx-2.5 text-cream/30" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="tel:+13468764145"
+              className="font-semibold text-terra whitespace-nowrap underline decoration-terra/40 underline-offset-4 hover:text-cream hover:decoration-cream/40 transition-colors"
+            >
+              +1 346 876 4145
+            </a>
+          </p>
         </div>
       </div>
     </footer>

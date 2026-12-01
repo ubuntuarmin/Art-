@@ -45,6 +45,56 @@ body {
   outline-offset: 2px;
 }
 
+/* ---------- display type scale (Round 4, after the b-egg.farm study) ----------
+   One serif voice at a much larger scale: tight leading, slight negative
+   tracking. Fluid between phone and desktop so the ratio to body copy
+   (not the exact px) is what carries across breakpoints. */
+
+.h-display {
+  font-size: clamp(2.9rem, 6vw, 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.h-display-hero {
+  font-size: clamp(3.3rem, 8.4vw, 8rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.h-section {
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.stat-figure {
+  font-size: clamp(2.75rem, 5.2vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* A painting clipped inside a headline word (background-clip: text).
+   The fill image is set inline; without clip support the word simply
+   renders in the inherited text colour. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-mask-img {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-size: cover;
+    background-position: center 32%;
+    /* The background only paints inside the element's box, and at the
+       hero's 0.98 line-height that box slices the glyph tops. Extra
+       line-height plus padding (margin-compensated, so layout is
+       unchanged) gives the fill room to cover the full glyph. */
+    line-height: 1.22;
+    padding-block: 0.22em;
+    margin-block: -0.22em;
+  }
+}
+
 /* ---------- shared layout helpers ---------- */
 
 .section-pad {

@@ -109,7 +109,7 @@ export default async function LandingPage({ params }: PageProps) {
                 as="h1"
                 onMount
                 delay={0.1}
-                className="font-serif text-5xl sm:text-6xl xl:text-7xl font-semibold leading-[1.05]"
+                className="font-serif h-display font-semibold"
               >
                 {landing.h1}
               </SplitTextReveal>

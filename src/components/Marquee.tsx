@@ -25,6 +25,7 @@ export default function Marquee({ images }: { images: MarqueeImage[] }) {
             src={img.src}
             alt={ariaHidden ? '' : img.alt}
             fill
+            loading="lazy"
             sizes="(max-width: 640px) 256px, 320px"
             className="object-cover"
           />
