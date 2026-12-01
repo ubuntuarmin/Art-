@@ -1,23 +1,19 @@
-# --- Beyond the Canvas — Next.js static export on Hostinger (Apache) ---
-# This file ships inside the static export (out/.htaccess) and replaces
-# the legacy .htaccess at deploy time. The export uses trailing-slash
-# folders (about/index.html, acrylic-classes-katy-tx/index.html, ...),
-# which Apache serves automatically at the clean URL.
+# --- Clean URL Rewrite Rules ---
 RewriteEngine On
 
-# 1. Homepage: /index.html -> /
-RewriteCond %{THE_REQUEST} /index\.html [NC]
-RewriteRule ^index\.html$ / [NC,L,R=301]
+# --- Legacy WordPress-era paths (Search Console 404 fixes, Dec 1 2026) ---
+RewriteRule ^home/?$ / [R=301,L]
+RewriteRule ^my-bio/?$ /about/ [R=301,L]
 
-# 2. Force the clean URL (without .html) for SEO — legacy URLs such as
-#    /classes.html and /acrylic-classes-katy-tx.html keep working.
+# 1. Force the clean URL (without .html) for SEO
 RewriteCond %{THE_REQUEST} /([^.]+)\.html [NC]
 RewriteRule ^ /%1 [NC,L,R=301]
 
-# 3. Custom 404 from the export
-ErrorDocument 404 /404.html
+# 2. Internally map the clean URL back to the .html file
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([^\.]+)$ $1.html [NC,L]
 
-# --- Performance & Caching Rules (carried over from the legacy .htaccess) ---
+# --- Performance & Caching Rules ---
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/webp "access plus 1 year"
@@ -30,7 +26,6 @@ ErrorDocument 404 /404.html
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType text/javascript "access plus 1 year"
-  ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -39,6 +34,3 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
-</IfModule>
