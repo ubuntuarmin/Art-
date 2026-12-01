@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import ScrollReveal from '@/components/ScrollReveal'
 import SplitTextReveal from '@/components/SplitTextReveal'
+import HeroSlideshow from '@/components/HeroSlideshow'
 import ProgramCard from '@/components/ProgramCard'
 import Marquee from '@/components/Marquee'
 import Testimonials from '@/components/Testimonials'
@@ -10,6 +11,7 @@ import Stats from '@/components/Stats'
 import Faq from '@/components/Faq'
 import Icon from '@/components/Icon'
 import { PROGRAMS } from '@/lib/classes'
+import { PHOTO_SLIDE1, PHOTO_SLIDE2, PHOTO_SLIDE3 } from '@/lib/photos'
 import { HOME_FAQS, STUDIO } from '@/lib/site'
 import { SOCIAL_IMAGE_PATH } from '@/lib/seo'
 
@@ -42,19 +44,59 @@ export const metadata: Metadata = {
   },
 }
 
+/** The legacy homepage hero was a slideshow; these are its photos, in order. */
+const HERO_SLIDES = [
+  {
+    src: '/images/Slideshow/1.1.webp',
+    alt: 'A student painting a portrait at Beyond the Canvas Art Studio in Katy, TX',
+  },
+  {
+    src: PHOTO_SLIDE1,
+    alt: 'A student painting a still life at an easel at Beyond the Canvas Art Studio',
+  },
+  {
+    src: PHOTO_SLIDE2,
+    alt: 'A student painting a portrait at an easel at Beyond the Canvas Art Studio',
+  },
+  {
+    src: PHOTO_SLIDE3,
+    alt: 'A student painting a doorway diptych at an easel at Beyond the Canvas Art Studio',
+  },
+  {
+    src: '/images/Slideshow/1.webp',
+    alt: 'Farnaz Amin painting roses at Beyond the Canvas Art Studio',
+  },
+  {
+    src: '/images/Slideshow/2.3.webp',
+    alt: 'A student painting colorful roses',
+  },
+  {
+    src: '/images/Slideshow/2.4.webp',
+    alt: 'Watercolor flowers being painted at the studio',
+  },
+  {
+    src: '/images/Slideshow/3.1.1.webp',
+    alt: 'Charcoal cat artwork by a student',
+  },
+  {
+    src: '/images/Slideshow/5.1.webp',
+    alt: 'A student painting a seascape at an easel',
+  },
+]
+
 const STUDIO_STRIP = [
-  { src: '/images/Slideshow/1.webp', alt: 'Farnaz Amin painting roses at Beyond the Canvas Art Studio' },
-  { src: '/images/Slideshow/2.1.webp', alt: 'Charcoal flower drawing in progress' },
-  { src: '/images/Slideshow/2.2.webp', alt: 'Pencil shading practice in a student sketchbook' },
-  { src: '/images/Slideshow/2.3.webp', alt: 'A student painting colorful roses' },
-  { src: '/images/Slideshow/2.4.webp', alt: 'Watercolor flowers being painted at the studio' },
-  { src: '/images/Slideshow/3.1.1.webp', alt: 'Charcoal cat artwork by a student' },
-  { src: '/images/Slideshow/4.1.webp', alt: 'A young student painting a small canvas' },
-  { src: '/images/Slideshow/4.2.1.webp', alt: 'Group paint party guests holding up their finished paintings' },
-  { src: '/images/Slideshow/4.3.webp', alt: 'A young student working on a craft project' },
-  { src: '/images/Slideshow/5.1.webp', alt: 'A student painting a seascape at an easel' },
-  { src: '/images/gallery/new2.webp', alt: 'Painting by a Beyond the Canvas student' },
-  { src: '/images/gallery/new3.webp', alt: 'Student artwork from the studio gallery' },
+  { src: '/images/gallery/5.2.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.3.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.4.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.5.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.6.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.7.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.8.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.9.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/5.10.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/g1-768x497.jpg.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/g2.jpg.webp', alt: 'Painting from the Beyond the Canvas gallery' },
+  { src: '/images/gallery/g4.jpg.webp', alt: 'Painting from the Beyond the Canvas gallery' },
 ]
 
 const faqSchema = {
@@ -79,8 +121,8 @@ export default function HomePage() {
       />
 
       {/* ================= HERO ================= */}
-      <section className="relative bg-charcoal text-cream overflow-hidden">
-        <div className="wrap px-6 pt-36 pb-16 sm:pt-44 lg:pt-48 lg:pb-24 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center relative">
+      <section className="bg-cream text-charcoal">
+        <div className="wrap px-6 pt-32 pb-14 sm:pt-40 lg:pt-44 lg:pb-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div>
             <SplitTextReveal
               as="h1"
@@ -91,7 +133,7 @@ export default function HomePage() {
               Art Classes in Katy, TX at Beyond the Canvas
             </SplitTextReveal>
             <ScrollReveal delay={0.45}>
-              <p className="text-cream/70 text-lg sm:text-xl leading-relaxed mt-7 max-w-xl">
+              <p className="text-charcoal/70 text-lg sm:text-xl leading-relaxed mt-7 max-w-xl">
                 A creative space for all ages to explore and grow through art. We warmly
                 welcome students of every skill level, from first-time beginners to
                 experienced creatives deepening their craft.
@@ -102,17 +144,17 @@ export default function HomePage() {
                 <Link href="/classes" className="btn-terra">
                   Browse Classes
                 </Link>
-                <Link href="/gallery" className="btn-outline-light">
+                <Link href="/gallery" className="btn-outline-dark">
                   View the Gallery
                 </Link>
               </div>
-              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-2 mt-8 text-cream/50">
+              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-2 mt-8 text-charcoal/50">
                 <Icon name="lucide:map-pin" size={18} className="text-terra shrink-0" />
                 <span>{STUDIO.addressShort}</span>
-                <span className="text-cream/50">·</span>
+                <span className="text-charcoal/50">·</span>
                 <a
                   href={STUDIO.phoneHref}
-                  className="whitespace-nowrap hover:text-cream transition-colors"
+                  className="whitespace-nowrap hover:text-charcoal transition-colors"
                 >
                   {STUDIO.phoneDisplay}
                 </a>
@@ -121,21 +163,9 @@ export default function HomePage() {
           </div>
 
           <ScrollReveal direction="right" delay={0.3}>
-            <div className="frame-mat">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[0.5rem]">
-                <Image
-                  src="/images/Slideshow/1.1.webp"
-                  alt="A student painting a portrait at Beyond the Canvas Art Studio in Katy, TX"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+            <HeroSlideshow images={HERO_SLIDES} />
           </ScrollReveal>
         </div>
-
       </section>
 
       {/* ================= STATS ================= */}

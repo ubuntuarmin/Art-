@@ -13,6 +13,8 @@
  * (e.g. /oil-painting-sketching-katy-tx), matching the live URLs.
  */
 
+import { PHOTO_MANDALA, PHOTO_CELEBRATION, PHOTO_TEAM, PHOTO_DATENIGHT } from './photos'
+
 export interface ProgramMeta {
   slug: string
   /** Display title used on cards */
@@ -107,7 +109,7 @@ export const PROGRAMS: ProgramMeta[] = [
     schedule: 'Monday–Saturday · Flexible timing · Once or twice a week',
     price: '$50 / session',
     bookingUrl: 'https://cp.mystudio.io/m/?urlparams=8322874323/16404/89984//1766181600',
-    image: '/images/Slideshow/4.3.webp',
+    image: PHOTO_MANDALA,
     contactInterest: 'Dot mandala',
     accent: '#A04E22',
   },
@@ -177,7 +179,7 @@ export const PROGRAMS: ProgramMeta[] = [
     group: 'Up to 10 guests',
     schedule: 'By reservation',
     price: 'Contact for pricing',
-    image: '/images/index/girl_young.webp',
+    image: PHOTO_CELEBRATION,
     contactInterest: 'Private events',
     accent: '#A04E22',
   },
@@ -194,7 +196,7 @@ export const PROGRAMS: ProgramMeta[] = [
     group: '5–15 guests',
     schedule: 'By reservation',
     price: 'Contact for pricing',
-    image: '/images/Slideshow/4.2.1.webp',
+    image: PHOTO_TEAM,
     contactInterest: 'Private events',
     accent: '#A04E22',
   },
@@ -212,7 +214,7 @@ export const PROGRAMS: ProgramMeta[] = [
     schedule: 'By reservation',
     price: 'Contact for pricing',
     bookingUrl: 'https://cp.mystudio.io/e/?=8322874323/16404/769402//1770413274',
-    image: '/images/gallery/new1.webp',
+    image: PHOTO_DATENIGHT,
     contactInterest: 'Private events',
     accent: '#A04E22',
   },
