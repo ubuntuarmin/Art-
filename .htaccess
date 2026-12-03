@@ -1,6 +1,17 @@
 # --- Clean URL Rewrite Rules ---
 RewriteEngine On
 
+# --- Trailing-slash page directories (fix Dec 3 2026) ---
+# Server does not serve index.html for directory URLs on its own (every
+# slash URL 404'd while the files inside served fine). Serve it explicitly,
+# and send the no-slash version to the canonical slash URL.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)/$ $1/index.html [L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+
 # --- Legacy WordPress-era paths (Search Console 404 fixes, Dec 1 2026) ---
 RewriteRule ^home/?$ / [R=301,L]
 RewriteRule ^my-bio/?$ /about/ [R=301,L]
